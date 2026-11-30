@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import api, { clearTokenCache } from '../services/api';
+import api, { clearTokenCache } from '../api';
 
 interface User {
   id: number;

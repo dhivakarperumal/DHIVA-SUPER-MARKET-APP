@@ -5,21 +5,24 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View, ActivityIndicator, Image, Text } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { TabNavigator } from './src/navigation/TabNavigator';
+import { TabNavigator } from './src/Users/navigation/TabNavigator';
 import { AuthProvider, AuthContext } from './src/context/AuthContext';
-import { LoginScreen } from './src/screens/auth/LoginScreen';
-import { RegisterScreen } from './src/screens/auth/RegisterScreen';
-import { OnboardingScreen } from './src/screens/auth/OnboardingScreen';
+import { LoginScreen } from './src/Auth/LoginScreen';
+import { RegisterScreen } from './src/Auth/RegisterScreen';
+import { OnboardingScreen } from './src/Auth/OnboardingScreen';
 
-import { ProfileScreen } from './src/screens/ProfileScreen';
-import { EditProfileScreen } from './src/screens/EditProfileScreen';
-import { OrdersScreen } from './src/screens/OrdersScreen';
-import { SettingsScreen } from './src/screens/SettingsScreen';
-import { HelpSupportScreen } from './src/screens/HelpSupportScreen';
-import { AboutScreen } from './src/screens/AboutScreen';
-import { Wishlist } from './src/pages/Wishlist';
+import { ProfileScreen } from './src/Users/screens/ProfileScreen';
+import { EditProfileScreen } from './src/Users/screens/EditProfileScreen';
+import { OrdersScreen } from './src/Users/screens/OrdersScreen';
+import { SettingsScreen } from './src/Users/screens/SettingsScreen';
+import { HelpSupportScreen } from './src/Users/screens/HelpSupportScreen';
+import { AboutScreen } from './src/Users/screens/AboutScreen';
+import ProductDetails from './src/Users/screens/ProductDetails';
+import CheckoutScreen from './src/Users/screens/CheckoutScreen';
+import { AddressScreen } from './src/Users/screens/AddressScreen';
+import { Wishlist } from './src/Users/pages/Wishlist';
 import { StoreProvider } from './src/context/StoreContext';
-import { ErrorBoundary } from './src/components/ErrorBoundary';
+import { ErrorBoundary } from './src/Users/components/ErrorBoundary';
 import Toast from 'react-native-toast-message';
 
 const Stack = createNativeStackNavigator();
@@ -36,7 +39,7 @@ const RootNavigator = () => {
         <View style={{ alignItems: 'center', elevation: 12, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 15, shadowOffset: { width: 0, height: 8 } }}>
           <View style={{ width: 110, height: 110, backgroundColor: '#ffffff', borderRadius: 32, justifyContent: 'center', alignItems: 'center' }}>
             <Image 
-              source={require('./src/assets/logo.png')} 
+              source={require('./src/assets/images/logo.png')}
               style={{ width: 75, height: 75 }} 
               resizeMode="contain" 
             />
@@ -60,15 +63,15 @@ const RootNavigator = () => {
           <>
             <Stack.Screen name="Main" component={TabNavigator} />
             <Stack.Screen name="Wishlist" component={Wishlist} />
-            <Stack.Screen name="ProductDetails" component={require('./src/screens/ProductDetails').default} />
-            <Stack.Screen name="Checkout" component={require('./src/screens/CheckoutScreen').default} />
+            <Stack.Screen name="ProductDetails" component={ProductDetails} />
+            <Stack.Screen name="Checkout" component={CheckoutScreen} />
             <Stack.Screen name="UserProfile" component={ProfileScreen} />
             <Stack.Screen name="EditProfile" component={EditProfileScreen} />
             <Stack.Screen name="Orders" component={OrdersScreen} />
             <Stack.Screen name="Settings" component={SettingsScreen} />
             <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
             <Stack.Screen name="About" component={AboutScreen} />
-            <Stack.Screen name="Addresses" component={require('./src/screens/AddressScreen').AddressScreen} />
+            <Stack.Screen name="Addresses" component={AddressScreen} />
           </>
         ) : (
           <>
