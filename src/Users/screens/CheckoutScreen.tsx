@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useState, useEffect, useContext } from "react";
 import { 
   View, Text, ScrollView, TextInput, TouchableOpacity, 
@@ -564,7 +565,7 @@ const CheckoutScreen = () => {
         contact: form.customer_phone,
         name: form.customer_name
       },
-      theme: { color: '#0e6827' }
+      theme: { color: appColors.primaryDark }
     };
     
     RazorpayCheckout.open(options).then((data: any) => {
@@ -575,8 +576,8 @@ const CheckoutScreen = () => {
   };
 
   return (
-    <View className="flex-1 bg-[#f7f8f3]" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+    <View className="flex-1 bg-background-warm" style={{ paddingBottom: insets.bottom }}>
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
       
       {/* Premium Header */}
       <View 
@@ -588,7 +589,7 @@ const CheckoutScreen = () => {
             onPress={() => navigation.goBack()}
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center mr-4"
           >
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white pr-4">Checkout</Text>
         </View>
@@ -600,7 +601,7 @@ const CheckoutScreen = () => {
         {/* Order Type */}
         <View className="bg-white p-4 rounded-2xl shadow-sm border border-green-100">
           <View className="flex-row items-center mb-3">
-            <Package color="#0e6827" size={20} />
+            <Package color={appColors.primaryDark} size={20} />
             <Text className="text-lg font-semibold text-slate-800 ml-2">Order Type</Text>
           </View>
           <View className="flex-row gap-3">
@@ -623,7 +624,7 @@ const CheckoutScreen = () => {
         {deliveryMethod === "delivery" && (
           <View className="bg-white p-4 rounded-2xl shadow-sm border border-green-100 mt-4">
             <View className="flex-row items-center mb-3">
-              <MapPin color="#0e6827" size={20} />
+              <MapPin color={appColors.primaryDark} size={20} />
               <Text className="text-lg font-semibold text-slate-800 ml-2">Delivery Distance</Text>
             </View>
             <View className="bg-green-50 p-3 rounded-xl border border-green-100">
@@ -647,30 +648,30 @@ const CheckoutScreen = () => {
         {/* Customer Form */}
         <View className="bg-white p-5 rounded-3xl shadow-sm shadow-slate-100 border border-slate-100 mt-4">
           <View className="flex-row items-center mb-4">
-            <User color="#0e6827" size={20} />
+            <User color={appColors.primaryDark} size={20} />
             <Text className="text-lg font-bold text-slate-800 ml-2">Customer Details</Text>
           </View>
           
           <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3 mb-3">
-            <User color="#94a3b8" size={18} />
-            <TextInput placeholder="Full Name" placeholderTextColor="#94a3b8" value={form.customer_name} onChangeText={(t) => handleChange("customer_name", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" />
+            <User color={appColors.mutedLight} size={18} />
+            <TextInput placeholder="Full Name" placeholderTextColor={appColors.mutedLight} value={form.customer_name} onChangeText={(t) => handleChange("customer_name", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" />
           </View>
           
           <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3 mb-3">
-            <Mail color="#94a3b8" size={18} />
-            <TextInput placeholder="Email Address" placeholderTextColor="#94a3b8" value={form.customer_email} onChangeText={(t) => handleChange("customer_email", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="email-address" autoCapitalize="none" />
+            <Mail color={appColors.mutedLight} size={18} />
+            <TextInput placeholder="Email Address" placeholderTextColor={appColors.mutedLight} value={form.customer_email} onChangeText={(t) => handleChange("customer_email", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="email-address" autoCapitalize="none" />
           </View>
           
           <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3">
-            <Phone color="#94a3b8" size={18} />
-            <TextInput placeholder="Phone Number" placeholderTextColor="#94a3b8" value={form.customer_phone} onChangeText={(t) => handleChange("customer_phone", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="phone-pad" />
+            <Phone color={appColors.mutedLight} size={18} />
+            <TextInput placeholder="Phone Number" placeholderTextColor={appColors.mutedLight} value={form.customer_phone} onChangeText={(t) => handleChange("customer_phone", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="phone-pad" />
           </View>
         </View>
 
         {deliveryMethod === "delivery" && (
           <View className="bg-white p-5 rounded-3xl shadow-sm shadow-slate-100 border border-slate-100 mt-4">
             <View className="flex-row items-center mb-4">
-              <Home color="#0e6827" size={20} />
+              <Home color={appColors.primaryDark} size={20} />
               <Text className="text-lg font-bold text-slate-800 ml-2">Shipping Address</Text>
             </View>
 
@@ -699,7 +700,7 @@ const CheckoutScreen = () => {
                     className={`flex-row items-center p-3 mb-2 rounded-xl border ${selectedAddress === addr.id ? "border-green-600 bg-green-50" : "border-slate-200 bg-slate-50"}`}
                   >
                     <View className={`w-9 h-9 rounded-full items-center justify-center mr-3 ${selectedAddress === addr.id ? "bg-green-100" : "bg-slate-100"}`}>
-                      <MapPin size={18} color={selectedAddress === addr.id ? "#16a34a" : "#94a3b8"} />
+                      <MapPin size={18} color={selectedAddress === addr.id ? appColors.primary : appColors.mutedLight} />
                     </View>
                     <View className="flex-1">
                       <View className="flex-row items-center">
@@ -719,18 +720,18 @@ const CheckoutScreen = () => {
             )}
 
             <View className="flex-row items-start bg-slate-50 border border-slate-200 rounded-xl px-3 mb-3">
-              <MapPin color="#94a3b8" size={18} className="mt-4" />
-              <TextInput placeholder="Street Address (House No, Building, Street)" placeholderTextColor="#94a3b8" value={form.street_address} onChangeText={(t) => handleChange("street_address", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" multiline />
+              <MapPin color={appColors.mutedLight} size={18} className="mt-4" />
+              <TextInput placeholder="Street Address (House No, Building, Street)" placeholderTextColor={appColors.mutedLight} value={form.street_address} onChangeText={(t) => handleChange("street_address", t)} className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" multiline />
             </View>
             
             <View className="flex-row gap-3 mb-3">
               <View className="flex-1 flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3">
-                <Building2 color="#94a3b8" size={18} />
-                <TextInput placeholder="City" placeholderTextColor="#94a3b8" value={form.city} onChangeText={(t) => handleChange("city", t)} className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium" />
+                <Building2 color={appColors.mutedLight} size={18} />
+                <TextInput placeholder="City" placeholderTextColor={appColors.mutedLight} value={form.city} onChangeText={(t) => handleChange("city", t)} className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium" />
               </View>
               <View className="flex-1 flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3">
-                <Navigation color="#94a3b8" size={18} />
-                <TextInput placeholder="Zip Code" placeholderTextColor="#94a3b8" value={form.zip_code} onChangeText={(t) => handleChange("zip_code", t)} className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium" keyboardType="number-pad" />
+                <Navigation color={appColors.mutedLight} size={18} />
+                <TextInput placeholder="Zip Code" placeholderTextColor={appColors.mutedLight} value={form.zip_code} onChangeText={(t) => handleChange("zip_code", t)} className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium" keyboardType="number-pad" />
               </View>
             </View>
 
@@ -738,8 +739,8 @@ const CheckoutScreen = () => {
               onPress={() => setStateModalVisible(true)}
               className="flex-row items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-3.5 mb-3"
             >
-              <Map color="#94a3b8" size={18} />
-              <Text className={`flex-1 px-3 text-sm font-medium ${form.state ? 'text-slate-800' : 'text-[#94a3b8]'}`}>
+              <Map color={appColors.mutedLight} size={18} />
+              <Text className={`flex-1 px-3 text-sm font-medium ${form.state ? 'text-slate-800' : 'text-muted-light'}`}>
                 {form.state || "Select State"}
               </Text>
             </TouchableOpacity>
@@ -808,10 +809,10 @@ const CheckoutScreen = () => {
                 <TouchableOpacity 
                   onPress={applyCoupon} 
                   disabled={couponLoading}
-                  className={`px-5 py-3 rounded-xl justify-center ${couponLoading ? 'bg-gray-400' : 'bg-[#0e6827]'}`}
+                  className={`px-5 py-3 rounded-xl justify-center ${couponLoading ? 'bg-gray-400' : 'bg-primary-dark'}`}
                 >
                   {couponLoading ? (
-                    <ActivityIndicator color="#fff" size="small" />
+                    <ActivityIndicator color={appColors.white} size="small" />
                   ) : (
                     <Text className="text-white font-semibold">Apply</Text>
                   )}

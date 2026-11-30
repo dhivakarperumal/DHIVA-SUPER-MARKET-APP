@@ -1,3 +1,4 @@
+import appColors from '../theme/colors.json';
 import React, { useState, useContext, useCallback } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { ShoppingCart, ShieldCheck, Leaf, Mail, Lock, Eye, EyeOff } from 'lucide-react-native';
@@ -143,7 +144,7 @@ export const LoginScreen = () => {
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 40 : 20}
-      style={{ flex: 1, backgroundColor: '#f8fafc' }}
+      style={{ flex: 1, backgroundColor: appColors.background }}
     >
       <ScrollView
         style={{ flex: 1 }}
@@ -154,8 +155,8 @@ export const LoginScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            colors={["#16a34a"]}
-            tintColor="#16a34a"
+            colors={[appColors.primary]}
+            tintColor={appColors.primary}
           />
         }
       >
@@ -182,13 +183,13 @@ export const LoginScreen = () => {
           <View className="flex-row justify-between items-center mb-8">
             <View>
               <Text className="text-3xl font-bold text-slate-900 flex-row items-center">
-                Welcome! <Leaf color="#22c55e" size={24} />
+                Welcome! <Leaf color={appColors.success} size={24} />
               </Text>
               <Text className="text-slate-500 text-sm mt-1">Sign in to continue to Priyam</Text>
             </View>
 
             <View className="flex-row items-center gap-1 bg-green-50 px-2 py-1.5 rounded-lg border border-green-100">
-              <ShieldCheck color="#16a34a" size={16} />
+              <ShieldCheck color={appColors.primary} size={16} />
               <View>
                 <Text className="text-[10px] font-bold text-slate-800 leading-none">Secure</Text>
               </View>
@@ -202,11 +203,11 @@ export const LoginScreen = () => {
               <Text className="text-slate-700 font-bold mt-3 mb-2 ml-1 text-sm">Email or Phone</Text>
               <View className="relative justify-center">
                 <View className="absolute left-4 z-10">
-                  <Mail color="#94a3b8" size={20} />
+                  <Mail color={appColors.mutedLight} size={20} />
                 </View>
                 <TextInput
                   placeholder="Enter your email or phone number"
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={appColors.mutedLight}
                   value={form.identifier}
                   onChangeText={(text) => handleChange("identifier", text)}
                   className="w-full pl-12 pr-4 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 text-base"
@@ -219,11 +220,11 @@ export const LoginScreen = () => {
               <Text className="text-slate-700 font-bold mt-3 mb-2 ml-1 text-sm">Password</Text>
               <View className="relative justify-center">
                 <View className="absolute left-4 z-10">
-                  <Lock color="#94a3b8" size={20} />
+                  <Lock color={appColors.mutedLight} size={20} />
                 </View>
                 <TextInput
                   placeholder="Enter your password"
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={appColors.mutedLight}
                   value={form.password}
                   onChangeText={(text) => handleChange("password", text)}
                   secureTextEntry={!showPassword}
@@ -233,7 +234,7 @@ export const LoginScreen = () => {
                   className="absolute right-4 z-10 p-2"
                   onPress={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff color="#94a3b8" size={20} /> : <Eye color="#94a3b8" size={20} />}
+                  {showPassword ? <EyeOff color={appColors.mutedLight} size={20} /> : <Eye color={appColors.mutedLight} size={20} />}
                 </TouchableOpacity>
               </View>
             </View>

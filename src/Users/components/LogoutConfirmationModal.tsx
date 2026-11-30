@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from 'react';
 import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback } from 'react-native';
 import { LogOut } from 'lucide-react-native';
@@ -25,7 +26,7 @@ export const LogoutConfirmationModal: React.FC<LogoutConfirmationModalProps> = (
           <TouchableWithoutFeedback>
             <View className="w-full bg-white rounded-3xl p-6 items-center shadow-lg">
               <View className="w-16 h-16 rounded-full bg-red-50 items-center justify-center mb-4">
-                <LogOut size={28} color="#EF4444" />
+                <LogOut size={28} color={appColors.danger} />
               </View>
               
               <Text className="text-xl font-bold text-slate-800 mb-2 text-center">

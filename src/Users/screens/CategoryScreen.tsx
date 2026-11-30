@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -15,16 +16,7 @@ import api from '../../api';
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1610030469983-98e550d6193c';
 
-const TILE_COLORS = [
-  { bg: '#f0fdf4', border: '#bbf7d0' },
-  { bg: '#eff6ff', border: '#bfdbfe' },
-  { bg: '#fdf4ff', border: '#e9d5ff' },
-  { bg: '#fff7ed', border: '#fed7aa' },
-  { bg: '#fdf2f8', border: '#fbcfe8' },
-  { bg: '#f0fdfa', border: '#99f6e4' },
-  { bg: '#fefce8', border: '#fde68a' },
-  { bg: '#fff1f2', border: '#fecdd3' },
-];
+const TILE_COLORS = appColors.categoryTiles;
 
 interface Category {
   id: number;
@@ -100,7 +92,7 @@ export const CategoryScreen = () => {
           paddingVertical: 20,
           paddingHorizontal: 10,
           elevation: 3,
-          shadowColor: '#000',
+          shadowColor: appColors.black,
           shadowOpacity: 0.06,
           shadowRadius: 8,
           shadowOffset: { width: 0, height: 3 },
@@ -110,12 +102,12 @@ export const CategoryScreen = () => {
             width: 80,
             height: 80,
             borderRadius: 40,
-            backgroundColor: '#fff',
+            backgroundColor: appColors.white,
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: 12,
             elevation: 2,
-            shadowColor: '#000',
+            shadowColor: appColors.black,
             shadowOpacity: 0.06,
             shadowRadius: 6,
             shadowOffset: { width: 0, height: 2 },
@@ -131,7 +123,7 @@ export const CategoryScreen = () => {
           style={{
             fontSize: 13,
             fontWeight: '700',
-            color: '#1e293b',
+            color: appColors.textDark,
             textAlign: 'center',
             lineHeight: 18,
           }}>
@@ -146,7 +138,7 @@ export const CategoryScreen = () => {
       {Array.from({ length: 8 }).map((_, i) => (
         <View
           key={i}
-          style={{ width: '47%', height: 160, marginBottom: 14, borderRadius: 20, backgroundColor: '#f1f5f9' }}
+          style={{ width: '47%', height: 160, marginBottom: 14, borderRadius: 20, backgroundColor: appColors.graySurfaceCool }}
         />
       ))}
     </View>
@@ -163,17 +155,17 @@ export const CategoryScreen = () => {
           numColumns={2}
           renderItem={renderItem}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#16a34a']} tintColor="#16a34a" />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} tintColor={appColors.primary} />
           }
           columnWrapperStyle={{ justifyContent: 'space-between' }}
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 110 }}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <View style={{ marginBottom: 16 }}>
-              <Text style={{ fontSize: 22, fontWeight: '800', color: '#0f172a' }}>
-                Shop by <Text style={{ color: '#16a34a' }}>Category</Text>
+              <Text style={{ fontSize: 22, fontWeight: '800', color: appColors.text }}>
+                Shop by <Text style={{ color: appColors.primary }}>Category</Text>
               </Text>
-              <Text style={{ color: '#64748b', marginTop: 4, fontSize: 13 }}>
+              <Text style={{ color: appColors.muted, marginTop: 4, fontSize: 13 }}>
                 {categories.length} categories — tap to browse
               </Text>
             </View>

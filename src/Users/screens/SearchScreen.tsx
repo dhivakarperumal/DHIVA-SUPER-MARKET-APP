@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -153,13 +154,13 @@ export const SearchScreen = () => {
       {/* ── Search Bar ── */}
       <View
         className="bg-white px-4 pt-3 pb-3 border-b border-slate-100"
-        style={{ elevation: 2, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } }}>
+        style={{ elevation: 2, shadowColor: appColors.black, shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } }}>
         <View className="flex-row items-center bg-slate-100 rounded-2xl px-4">
-          <Search size={18} color="#16a34a" />
+          <Search size={18} color={appColors.primary} />
           <TextInput
             className="flex-1 ml-3 text-slate-800 text-base py-3"
             placeholder={activeCategoryName ? `Search in ${activeCategoryName}...` : 'Search all products...'}
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={appColors.mutedLight}
             value={query}
             onChangeText={setQuery}
             autoCapitalize="none"
@@ -167,7 +168,7 @@ export const SearchScreen = () => {
           />
           {query.length > 0 && (
             <TouchableOpacity onPress={() => setQuery('')} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-              <X size={18} color="#94a3b8" />
+              <X size={18} color={appColors.mutedLight} />
             </TouchableOpacity>
           )}
         </View>
@@ -180,7 +181,7 @@ export const SearchScreen = () => {
                 📂 {activeCategoryName}
               </Text>
               <TouchableOpacity onPress={clearCategory} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                <X size={13} color="#16a34a" />
+                <X size={13} color={appColors.primary} />
               </TouchableOpacity>
             </View>
             <Text className="text-slate-400 text-xs ml-2">
@@ -193,14 +194,14 @@ export const SearchScreen = () => {
       {/* ── Content ── */}
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#16a34a" />
+          <ActivityIndicator size="large" color={appColors.primary} />
           <Text className="text-slate-500 mt-3 font-medium">
             {activeCategoryName ? `Loading ${activeCategoryName}...` : 'Loading products...'}
           </Text>
         </View>
       ) : filtered.length === 0 ? (
         <View className="flex-1 items-center justify-center px-8">
-          <Search size={52} color="#cbd5e1" />
+          <Search size={52} color={appColors.borderStrong} />
           <Text className="text-slate-700 font-bold text-xl mt-4 mb-1">No results found</Text>
           <Text className="text-slate-400 text-center text-sm mb-4">
             {activeCategoryName
@@ -221,7 +222,7 @@ export const SearchScreen = () => {
           contentContainerStyle={{ paddingVertical: 12, paddingHorizontal: 4, paddingBottom: 110 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#16a34a']} tintColor="#16a34a" />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} tintColor={appColors.primary} />
           }
           ListHeaderComponent={
             <View className="mb-3 ml-2">

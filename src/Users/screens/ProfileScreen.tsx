@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useContext } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +13,7 @@ export const ProfileScreen = () => {
 
   return (
     <View className="flex-1 bg-slate-50" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
       {/* Header Background */}
       <View 
         className="bg-green-600 pb-20 px-4 rounded-b-[40px]"
@@ -23,14 +24,14 @@ export const ProfileScreen = () => {
             onPress={() => navigation.goBack()} 
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center"
           >
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white">My Profile</Text>
           <TouchableOpacity 
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center"
             onPress={() => (navigation as any).navigate('EditProfile')}
           >
-            <Edit3 size={20} color="#ffffff" />
+            <Edit3 size={20} color={appColors.white} />
           </TouchableOpacity>
         </View>
       </View>
@@ -40,13 +41,13 @@ export const ProfileScreen = () => {
         <View className="bg-white rounded-3xl p-6 shadow-sm shadow-slate-200/50 items-center mb-6">
           <View className="relative mb-4">
             <View className="w-28 h-28 rounded-full bg-green-50 border-4 border-white shadow-sm items-center justify-center">
-              <UserIcon size={50} color="#16a34a" />
+              <UserIcon size={50} color={appColors.primary} />
             </View>
             <TouchableOpacity 
               className="absolute bottom-0 right-0 bg-green-500 w-8 h-8 rounded-full items-center justify-center border-2 border-white"
               onPress={() => (navigation as any).navigate('EditProfile')}
             >
-              <Edit3 size={14} color="#ffffff" />
+              <Edit3 size={14} color={appColors.white} />
             </TouchableOpacity>
           </View>
           
@@ -54,7 +55,7 @@ export const ProfileScreen = () => {
           <Text className="text-slate-500 font-medium mb-4">{user?.email || 'guest@market.com'}</Text>
           
           <View className="flex-row items-center space-x-2 bg-green-50 px-4 py-2 rounded-full">
-            <Shield size={16} color="#16a34a" />
+            <Shield size={16} color={appColors.primary} />
             <Text className="text-green-700 font-medium ml-1">Verified Member</Text>
           </View>
         </View>
@@ -66,7 +67,7 @@ export const ProfileScreen = () => {
           
           <View className="flex-row items-center p-4 border-b border-slate-100">
             <View className="w-10 h-10 rounded-full bg-blue-50 items-center justify-center mr-4">
-              <Phone size={20} color="#3b82f6" />
+              <Phone size={20} color={appColors.info} />
             </View>
             <View className="flex-1">
               <Text className="text-xs text-slate-500 mb-1">Phone Number</Text>
@@ -76,7 +77,7 @@ export const ProfileScreen = () => {
 
           <View className="flex-row items-center p-4 border-b border-slate-100">
             <View className="w-10 h-10 rounded-full bg-purple-50 items-center justify-center mr-4">
-              <Mail size={20} color="#a855f7" />
+              <Mail size={20} color={appColors.purple} />
             </View>
             <View className="flex-1">
               <Text className="text-xs text-slate-500 mb-1">Email Address</Text>
@@ -86,7 +87,7 @@ export const ProfileScreen = () => {
 
           <View className="flex-row items-center p-4 border-b border-slate-100">
             <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center mr-4">
-              <Hash size={20} color="#f97316" />
+              <Hash size={20} color={appColors.accent} />
             </View>
             <View className="flex-1">
               <Text className="text-xs text-slate-500 mb-1">User ID</Text>
@@ -96,7 +97,7 @@ export const ProfileScreen = () => {
 
           <View className="flex-row items-center p-4">
             <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center mr-4">
-              <Wallet size={20} color="#16a34a" />
+              <Wallet size={20} color={appColors.primary} />
             </View>
             <View className="flex-1">
               <Text className="text-xs text-slate-500 mb-1">Budget Limit</Text>

@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from "react";
 import { View, TouchableOpacity, Text } from "react-native";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
@@ -32,15 +33,15 @@ export default function CustomTabBar({ state, navigation }: BottomTabBarProps) {
         bottom: 0,
         height: 64 + insets.bottom,
         paddingBottom: insets.bottom,
-        backgroundColor: "#ffffff",
+        backgroundColor: appColors.white,
         borderTopWidth: 1,
-        borderTopColor: "#e2e8f0",
+        borderTopColor: appColors.border,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-around",
         paddingHorizontal: 4,
         elevation: 20,
-        shadowColor: "#000",
+        shadowColor: appColors.black,
         shadowOpacity: 0.08,
         shadowRadius: 12,
         shadowOffset: { width: 0, height: -4 },
@@ -96,21 +97,21 @@ export default function CustomTabBar({ state, navigation }: BottomTabBarProps) {
                 style={{
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#2F7D5A",
+                  backgroundColor: appColors.primary,
                   height: 48,
                   width: 48,
                   borderRadius: 24,
                 }}>
-                {renderIcon("#FFFFFF", TAB_ICON_SIZE)}
+                {renderIcon(appColors.white, TAB_ICON_SIZE)}
               </View>
             ) : (
               <View style={{ alignItems: "center" }}>
                 <View style={{ marginBottom: 3 }}>
-                  {renderIcon("#94A3B8", TAB_ICON_SIZE)}
+                  {renderIcon(appColors.mutedLight, TAB_ICON_SIZE)}
                 </View>
                 <Text
                   style={{
-                    color: "#94A3B8",
+                    color: appColors.mutedLight,
                     fontSize: 11,
                     fontWeight: "500",
                   }}>

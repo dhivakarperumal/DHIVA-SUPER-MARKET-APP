@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from 'react';
 import { View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback } from 'react-native';
 import { AlertCircle, CheckCircle2, Info } from 'lucide-react-native';
@@ -28,11 +29,11 @@ export const CustomAlertModal: React.FC<CustomAlertModalProps> = ({
   const getIcon = () => {
     switch (type) {
       case 'success':
-        return <CheckCircle2 size={28} color="#10B981" />;
+        return <CheckCircle2 size={28} color={appColors.successBright} />;
       case 'error':
-        return <AlertCircle size={28} color="#EF4444" />;
+        return <AlertCircle size={28} color={appColors.danger} />;
       default:
-        return <Info size={28} color="#3B82F6" />;
+        return <Info size={28} color={appColors.info} />;
     }
   };
 

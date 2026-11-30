@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useContext, useEffect, useState } from 'react';
 import {
   View,
@@ -86,11 +87,11 @@ export const Wishlist = () => {
   };
 
   return (
-    <View className="flex-1 bg-[#f7f9f7]" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#0e6827" />
+    <View className="flex-1 bg-background-soft" style={{ paddingBottom: insets.bottom }}>
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primaryDark} />
       {/* Header Background */}
       <View
-        className="bg-[#0e6827] pb-5 px-4 rounded-b-[40px] z-10 shadow-sm shadow-green-900/20"
+        className="bg-primary-dark pb-5 px-4 rounded-b-[40px] z-10 shadow-sm shadow-green-900/20"
         style={{ paddingTop: insets.top > 0 ? insets.top + 10 : 20 }}
       >
         <View className="flex-row items-center mb-2">
@@ -98,7 +99,7 @@ export const Wishlist = () => {
             onPress={() => navigation.goBack()}
             className="w-10 h-10 bg-white/10 rounded-xl items-center justify-center mr-4"
           >
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <View className="flex-row items-center">
             <Text className="text-2xl font-bold text-white mr-2">My Wishlist</Text>
@@ -113,7 +114,7 @@ export const Wishlist = () => {
 
       {loading ? (
         <View className="flex-1 justify-center items-center">
-          <ActivityIndicator size="large" color="#0e6827" />
+          <ActivityIndicator size="large" color={appColors.primaryDark} />
         </View>
       ) : (
         <View className="flex-1 px-4 mt-4">
@@ -125,14 +126,14 @@ export const Wishlist = () => {
             ListEmptyComponent={
               <View className="items-center justify-center bg-white rounded-3xl p-10 shadow-sm shadow-slate-200 mt-6 mx-2">
                 <View className="w-24 h-24 rounded-full bg-red-50 items-center justify-center mb-6">
-                  <Heart size={42} color="#ef4444" />
+                  <Heart size={42} color={appColors.danger} />
                 </View>
-                <Text className="text-lg font-bold text-[#0e6827]">Your Wishlist is Empty</Text>
+                <Text className="text-lg font-bold text-primary-dark">Your Wishlist is Empty</Text>
                 <Text className="text-slate-500 text-center mt-3 leading-6">
                   Save products you love and they'll appear here for quick access anytime.
                 </Text>
                 <TouchableOpacity
-                  className="mt-8 bg-[#ffc107] px-8 py-3 rounded-xl shadow-sm"
+                  className="mt-8 bg-secondary px-8 py-3 rounded-xl shadow-sm"
                   onPress={() => navigation.navigate('Main' as never, { screen: 'Products' } as never)}
                 >
                   <Text className="text-black font-bold text-center">Browse Products</Text>
@@ -166,7 +167,7 @@ export const Wishlist = () => {
                       )}
 
                       <View className="mt-2 flex-row items-center">
-                        <Text className="text-[#0e6827] text-base font-bold mr-2">
+                        <Text className="text-primary-dark text-base font-bold mr-2">
                           ₹{item.price}
                         </Text>
                         {item.mrp && item.mrp !== item.price && (
@@ -181,7 +182,7 @@ export const Wishlist = () => {
                       className="w-10 h-10 rounded-xl bg-red-50 items-center justify-center ml-2"
                       onPress={() => handleRemove(item)}
                     >
-                      <Trash2 size={18} color="#ef4444" />
+                      <Trash2 size={18} color={appColors.danger} />
                     </TouchableOpacity>
                   </View>
                 </View>

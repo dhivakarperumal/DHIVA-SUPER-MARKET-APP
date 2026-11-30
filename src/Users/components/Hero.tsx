@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from "react";
 import {
   View,
@@ -49,8 +50,8 @@ export const Hero = () => {
         showsPagination={false}
         loop
         showsButtons={false}
-        dotColor="#ffffff88"
-        activeDotColor="#2F7D5A"
+        dotColor={appColors.whiteTransparent}
+        activeDotColor={appColors.primary}
       >
         {banners.map((item) => (
           <ImageBackground
@@ -87,7 +88,7 @@ export const Hero = () => {
                 >
                   <Text
                     style={{
-                      color: "#fff",
+                      color: appColors.white,
                       fontSize: 12,
                       fontWeight: "700",
                       letterSpacing: 1,
@@ -100,7 +101,7 @@ export const Hero = () => {
 
                 <Text
                   style={{
-                    color: "#fff",
+                    color: appColors.white,
                     fontSize: 38,
                     fontWeight: "900",
                     lineHeight: 44,
@@ -131,14 +132,14 @@ export const Hero = () => {
                   activeOpacity={0.85}
                   style={{
                     marginTop: 28,
-                    backgroundColor: "#2F7D5A",
+                    backgroundColor: appColors.primary,
                     paddingHorizontal: 24,
                     paddingVertical: 14,
                     borderRadius: 30,
                     alignSelf: "flex-start",
                     flexDirection: "row",
                     alignItems: "center",
-                    shadowColor: "#2F7D5A",
+                    shadowColor: appColors.primary,
                     shadowOpacity: 0.35,
                     shadowRadius: 12,
                     shadowOffset: { width: 0, height: 6 },
@@ -147,7 +148,7 @@ export const Hero = () => {
                 >
                   <Text
                     style={{
-                      color: "#fff",
+                      color: appColors.white,
                       fontWeight: "800",
                       fontSize: 16,
                       marginRight: 8,
@@ -156,7 +157,7 @@ export const Hero = () => {
                     Shop Now
                   </Text>
 
-                  <ArrowRight color="#fff" size={18} />
+                  <ArrowRight color={appColors.white} size={18} />
                 </TouchableOpacity>
               </View>
             </LinearGradient>

@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -159,7 +160,7 @@ export const ProductsScreen = () => {
   if (loading) {
     return (
       <View className="flex-1 bg-slate-50 items-center justify-center">
-        <ActivityIndicator size="large" color="#16a34a" />
+        <ActivityIndicator size="large" color={appColors.primary} />
         <Text className="text-slate-600 mt-3">Loading products...</Text>
       </View>
     );
@@ -187,7 +188,7 @@ export const ProductsScreen = () => {
   return (
     <View className="flex-1 bg-slate-50 flex-row">
       {/* Left Sidebar - Categories */}
-      <View style={{ width: 110, backgroundColor: '#ffffff', borderRightWidth: 1, borderRightColor: '#e2e8f0' }}>
+      <View style={{ width: 110, backgroundColor: appColors.white, borderRightWidth: 1, borderRightColor: appColors.border }}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 120 }}
@@ -198,15 +199,15 @@ export const ProductsScreen = () => {
             style={{
               paddingVertical: 14,
               alignItems: 'center',
-              backgroundColor: activeCategoryId === null ? '#f8fafc' : '#ffffff',
+              backgroundColor: activeCategoryId === null ? appColors.background : appColors.white,
               borderLeftWidth: 4,
-              borderLeftColor: activeCategoryId === null ? '#9333ea' : 'transparent',
+              borderLeftColor: activeCategoryId === null ? appColors.purpleStrong : 'transparent',
             }}
           >
             <View className="w-14 h-14 rounded-full bg-slate-50 items-center justify-center mb-2 border border-slate-200 shadow-sm">
-              <Star size={24} color={activeCategoryId === null ? "#9333ea" : "#f59e0b"} fill={activeCategoryId === null ? "#9333ea" : "#fde68a"} />
+              <Star size={24} color={activeCategoryId === null ? appColors.purpleStrong : appColors.warning} fill={activeCategoryId === null ? appColors.purpleStrong : appColors.warningBorder} />
             </View>
-            <Text style={{ fontSize: 11, textAlign: 'center', color: activeCategoryId === null ? '#9333ea' : '#475569', fontWeight: activeCategoryId === null ? '700' : '500' }}>
+            <Text style={{ fontSize: 11, textAlign: 'center', color: activeCategoryId === null ? appColors.purpleStrong : appColors.textLight, fontWeight: activeCategoryId === null ? '700' : '500' }}>
               Popular
             </Text>
           </TouchableOpacity>
@@ -221,9 +222,9 @@ export const ProductsScreen = () => {
                 style={{
                   paddingVertical: 14,
                   alignItems: 'center',
-                  backgroundColor: isActive ? '#f8fafc' : '#ffffff',
+                  backgroundColor: isActive ? appColors.background : appColors.white,
                   borderLeftWidth: 4,
-                  borderLeftColor: isActive ? '#9333ea' : 'transparent',
+                  borderLeftColor: isActive ? appColors.purpleStrong : 'transparent',
                 }}
               >
                 <View className="w-14 h-14 rounded-full bg-slate-50 items-center justify-center mb-2 border border-slate-200 overflow-hidden shadow-sm">
@@ -233,7 +234,7 @@ export const ProductsScreen = () => {
                     resizeMode="cover"
                   />
                 </View>
-                <Text style={{ fontSize: 11, textAlign: 'center', paddingHorizontal: 4, color: isActive ? '#9333ea' : '#475569', fontWeight: isActive ? '700' : '500' }}>
+                <Text style={{ fontSize: 11, textAlign: 'center', paddingHorizontal: 4, color: isActive ? appColors.purpleStrong : appColors.textLight, fontWeight: isActive ? '700' : '500' }}>
                   {cat.name}
                 </Text>
               </TouchableOpacity>
@@ -243,10 +244,10 @@ export const ProductsScreen = () => {
       </View>
 
       {/* Right Side - Products */}
-      <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
+      <View style={{ flex: 1, backgroundColor: appColors.white }}>
         {filteredProducts.length === 0 ? (
           <View className="flex-1 items-center justify-center pt-20">
-            <ShoppingCart size={48} color="#ccc" />
+            <ShoppingCart size={48} color={appColors.grayIcon} />
             <Text className="text-slate-500 mt-3">No products available</Text>
           </View>
         ) : (
@@ -257,7 +258,7 @@ export const ProductsScreen = () => {
             numColumns={2}
             showsVerticalScrollIndicator={false}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#16a34a"]} />
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} />
             }
             columnWrapperStyle={{
               justifyContent: "space-between",
@@ -270,7 +271,7 @@ export const ProductsScreen = () => {
             }}
             ListHeaderComponent={
               <View className="px-3 pb-3 pt-2">
-                <Text className="text-lg font-bold text-[#2F7D5A]">
+                <Text className="text-lg font-bold text-primary">
                   {activeCategoryId ? categories.find(c => c.id === activeCategoryId)?.name : 'Featured at DHIVA SUPER MARKET'}
                 </Text>
               </View>

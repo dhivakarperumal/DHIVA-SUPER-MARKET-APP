@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from "react";
 import {
   View,
@@ -102,7 +103,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               className="bg-white rounded-3xl p-5 mb-4 border border-green-100"
               style={{
                 elevation: 4,
-                shadowColor: "#000",
+                shadowColor: appColors.black,
                 shadowOpacity: 0.08,
                 shadowRadius: 8,
                 shadowOffset: { width: 0, height: 3 },
@@ -113,7 +114,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   <Icon
                     name={item.icon}
                     size={22}
-                    color="#fff"
+                    color={appColors.white}
                   />
                 </View>
 

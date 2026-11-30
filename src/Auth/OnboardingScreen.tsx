@@ -1,3 +1,4 @@
+import appColors from '../theme/colors.json';
 import React, { useContext, useRef, useState } from 'react';
 import {
   View,
@@ -44,8 +45,8 @@ export const OnboardingScreen = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+    <SafeAreaView style={{ flex: 1, backgroundColor: appColors.white }}>
+      <StatusBar barStyle="dark-content" backgroundColor={appColors.white} />
 
       <View style={{ flex: 1 }}>
         <Swiper
@@ -53,8 +54,8 @@ export const OnboardingScreen = () => {
           loop={false}
           showsPagination={true}
           onIndexChanged={(index) => setActiveIndex(index)}
-          activeDotColor="#16a34a"
-          dotColor="#e2e8f0"
+          activeDotColor={appColors.primary}
+          dotColor={appColors.border}
           paginationStyle={{ bottom: height * 0.17 }}
           activeDotStyle={{ width: 24, height: 7, borderRadius: 4, marginHorizontal: 3 }}
           dotStyle={{ width: 7, height: 7, borderRadius: 4, marginHorizontal: 3 }}
@@ -67,10 +68,10 @@ export const OnboardingScreen = () => {
               style={{ width: 140, height: 140 }}
               resizeMode="contain"
             />
-            <Text style={{ fontSize: 34, fontWeight: '900', color: '#15803d', marginTop: 16, letterSpacing: -0.5 }}>
+            <Text style={{ fontSize: 34, fontWeight: '900', color: appColors.primary, marginTop: 16, letterSpacing: -0.5 }}>
               DHIVA SUPER MARKET
             </Text>
-            <Text style={{ fontSize: 16, fontWeight: '600', color: '#64748b', marginTop: 4, letterSpacing: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: '600', color: appColors.muted, marginTop: 4, letterSpacing: 1 }}>
               FRESH • QUALITY • SAVE MORE
             </Text>
 
@@ -80,7 +81,7 @@ export const OnboardingScreen = () => {
               resizeMode="contain"
             />
 
-            <Text style={{ fontSize: 15, color: '#64748b', textAlign: 'center', marginTop: 20, lineHeight: 24, fontWeight: '500' }}>
+            <Text style={{ fontSize: 15, color: appColors.muted, textAlign: 'center', marginTop: 20, lineHeight: 24, fontWeight: '500' }}>
               Your one-stop supermarket for fresh groceries,{'\n'}delivered right to your door.
             </Text>
           </View>
@@ -95,34 +96,34 @@ export const OnboardingScreen = () => {
               />
               <View style={{
                 position: 'absolute', bottom: 12, left: 12,
-                backgroundColor: '#16a34a', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 16,
+                backgroundColor: appColors.primary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 16,
               }}>
-                <Text style={{ color: '#fff', fontSize: 22, fontWeight: '800' }}>10+</Text>
-                <Text style={{ color: '#fff', fontSize: 11 }}>Years Serving Freshness</Text>
+                <Text style={{ color: appColors.white, fontSize: 22, fontWeight: '800' }}>10+</Text>
+                <Text style={{ color: appColors.white, fontSize: 11 }}>Years Serving Freshness</Text>
               </View>
             </View>
 
             <View style={{
-              alignSelf: 'flex-start', marginTop: 20, backgroundColor: '#dcfce7',
+              alignSelf: 'flex-start', marginTop: 20, backgroundColor: appColors.successLight,
               paddingHorizontal: 14, paddingVertical: 6, borderRadius: 100,
             }}>
-              <Text style={{ color: '#15803d', fontWeight: '700', fontSize: 12 }}>🌿 Fresh • Healthy • Affordable</Text>
+              <Text style={{ color: appColors.primary, fontWeight: '700', fontSize: 12 }}>🌿 Fresh • Healthy • Affordable</Text>
             </View>
 
-            <Text style={{ fontSize: 24, fontWeight: '900', color: '#111827', marginTop: 12, lineHeight: 34 }}>
+            <Text style={{ fontSize: 24, fontWeight: '900', color: appColors.textStrong, marginTop: 12, lineHeight: 34 }}>
               Where Freshness Meets{'\n'}Convenience
             </Text>
-            <Text style={{ fontSize: 14, color: '#6b7280', marginTop: 10, lineHeight: 22 }}>
+            <Text style={{ fontSize: 14, color: appColors.mutedAlt, marginTop: 10, lineHeight: 22 }}>
               We deliver fresh groceries, vegetables, fruits, dairy, snacks & household essentials — premium quality at affordable prices.
             </Text>
           </View>
 
           {/* ── Slide 3: Why Choose Us ──────────────────────────────────────── */}
           <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: height * 0.06 }}>
-            <Text style={{ fontSize: 26, fontWeight: '900', color: '#15803d', textAlign: 'center' }}>
+            <Text style={{ fontSize: 26, fontWeight: '900', color: appColors.primary, textAlign: 'center' }}>
               Why Choose Us?
             </Text>
-            <Text style={{ fontSize: 14, color: '#6b7280', textAlign: 'center', marginTop: 6, marginBottom: 20 }}>
+            <Text style={{ fontSize: 14, color: appColors.mutedAlt, textAlign: 'center', marginTop: 6, marginBottom: 20 }}>
               We go the extra mile for every customer
             </Text>
 
@@ -130,21 +131,21 @@ export const OnboardingScreen = () => {
               <View
                 key={item.title}
                 style={{
-                  backgroundColor: '#fff', borderRadius: 20, padding: 14, marginBottom: 10,
+                  backgroundColor: appColors.white, borderRadius: 20, padding: 14, marginBottom: 10,
                   flexDirection: 'row', alignItems: 'center',
-                  elevation: 3, shadowColor: '#000', shadowOpacity: 0.07, shadowRadius: 6,
-                  borderWidth: 1, borderColor: '#f0fdf4',
+                  elevation: 3, shadowColor: appColors.black, shadowOpacity: 0.07, shadowRadius: 6,
+                  borderWidth: 1, borderColor: appColors.successSurface,
                 }}
               >
                 <View style={{
                   width: 48, height: 48, borderRadius: 14,
-                  backgroundColor: '#16a34a', alignItems: 'center', justifyContent: 'center',
+                  backgroundColor: appColors.primary, alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <Icon name={item.icon} size={18} color="#fff" />
+                  <Icon name={item.icon} size={18} color={appColors.white} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={{ fontSize: 15, fontWeight: '800', color: '#111827' }}>{item.title}</Text>
-                  <Text style={{ fontSize: 12, color: '#6b7280', marginTop: 2, lineHeight: 18 }}>{item.description}</Text>
+                  <Text style={{ fontSize: 15, fontWeight: '800', color: appColors.textStrong }}>{item.title}</Text>
+                  <Text style={{ fontSize: 12, color: appColors.mutedAlt, marginTop: 2, lineHeight: 18 }}>{item.description}</Text>
                 </View>
               </View>
             ))}
@@ -158,10 +159,10 @@ export const OnboardingScreen = () => {
               resizeMode="cover"
             />
 
-            <Text style={{ fontSize: 26, fontWeight: '900', color: '#15803d', marginTop: 20 }}>
+            <Text style={{ fontSize: 26, fontWeight: '900', color: appColors.primary, marginTop: 20 }}>
               Everything You Need
             </Text>
-            <Text style={{ fontSize: 13, color: '#6b7280', marginTop: 4, marginBottom: 16 }}>
+            <Text style={{ fontSize: 13, color: appColors.mutedAlt, marginTop: 4, marginBottom: 16 }}>
               Built to make grocery shopping effortless
             </Text>
 
@@ -170,19 +171,19 @@ export const OnboardingScreen = () => {
                 key={item.title}
                 style={{
                   flexDirection: 'row', alignItems: 'center',
-                  backgroundColor: '#f0fdf4', borderRadius: 14,
+                  backgroundColor: appColors.successSurface, borderRadius: 14,
                   padding: 12, marginBottom: 8,
                 }}
               >
                 <View style={{
                   width: 40, height: 40, borderRadius: 12,
-                  backgroundColor: '#dcfce7', alignItems: 'center', justifyContent: 'center',
+                  backgroundColor: appColors.successLight, alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <FeatherIcon name={item.icon} size={18} color="#15803d" />
+                  <FeatherIcon name={item.icon} size={18} color={appColors.primary} />
                 </View>
                 <View style={{ marginLeft: 12 }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: '#111827' }}>{item.title}</Text>
-                  <Text style={{ fontSize: 12, color: '#6b7280' }}>{item.desc}</Text>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: appColors.textStrong }}>{item.title}</Text>
+                  <Text style={{ fontSize: 12, color: appColors.mutedAlt }}>{item.desc}</Text>
                 </View>
               </View>
             ))}
@@ -196,13 +197,13 @@ export const OnboardingScreen = () => {
               resizeMode="cover"
             />
 
-            <Text style={{ fontSize: 30, fontWeight: '900', color: '#15803d', textAlign: 'center', marginTop: 24 }}>
+            <Text style={{ fontSize: 30, fontWeight: '900', color: appColors.primary, textAlign: 'center', marginTop: 24 }}>
               Exclusive Offers
             </Text>
-            <Text style={{ fontSize: 20, fontWeight: '800', color: '#1e293b', textAlign: 'center' }}>
+            <Text style={{ fontSize: 20, fontWeight: '800', color: appColors.textDark, textAlign: 'center' }}>
               Just for You!
             </Text>
-            <Text style={{ fontSize: 14, color: '#6b7280', textAlign: 'center', marginTop: 10, lineHeight: 22, paddingHorizontal: 16 }}>
+            <Text style={{ fontSize: 14, color: appColors.mutedAlt, textAlign: 'center', marginTop: 10, lineHeight: 22, paddingHorizontal: 16 }}>
               Get up to 40% off on your first order. Fresh groceries, amazing deals — start saving today!
             </Text>
 
@@ -216,12 +217,12 @@ export const OnboardingScreen = () => {
                 <View
                   key={s.label}
                   style={{
-                    flex: 1, backgroundColor: '#f0fdf4', borderRadius: 16,
-                    padding: 12, alignItems: 'center', borderWidth: 1, borderColor: '#bbf7d0',
+                    flex: 1, backgroundColor: appColors.successSurface, borderRadius: 16,
+                    padding: 12, alignItems: 'center', borderWidth: 1, borderColor: appColors.successBorder,
                   }}
                 >
-                  <Text style={{ fontSize: 20, fontWeight: '900', color: '#15803d' }}>{s.num}</Text>
-                  <Text style={{ fontSize: 10, color: '#6b7280', textAlign: 'center', marginTop: 2 }}>{s.label}</Text>
+                  <Text style={{ fontSize: 20, fontWeight: '900', color: appColors.primary }}>{s.num}</Text>
+                  <Text style={{ fontSize: 10, color: appColors.mutedAlt, textAlign: 'center', marginTop: 2 }}>{s.label}</Text>
                 </View>
               ))}
             </View>
@@ -242,19 +243,19 @@ export const OnboardingScreen = () => {
             }}
           >
             <LinearGradient
-              colors={['#22c55e', '#15803d']}
+              colors={[appColors.success, appColors.primary]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={{ paddingVertical: 16, borderRadius: 100, alignItems: 'center' }}
             >
-              <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800', letterSpacing: 0.8 }}>
+              <Text style={{ color: appColors.white, fontSize: 17, fontWeight: '800', letterSpacing: 0.8 }}>
                 {activeIndex === TOTAL - 1 ? '🛒  GET STARTED' : 'NEXT  →'}
               </Text>
             </LinearGradient>
           </TouchableOpacity>
 
           <TouchableOpacity onPress={handleComplete} style={{ marginTop: 14, alignItems: 'center' }} activeOpacity={0.6}>
-            <Text style={{ color: '#94a3b8', fontWeight: '700', fontSize: 13, letterSpacing: 1 }}>SKIP</Text>
+            <Text style={{ color: appColors.mutedLight, fontWeight: '700', fontSize: 13, letterSpacing: 1 }}>SKIP</Text>
           </TouchableOpacity>
         </View>
       </View>

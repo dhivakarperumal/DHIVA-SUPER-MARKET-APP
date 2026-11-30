@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useState, useContext } from "react";
 import {
   View,
@@ -62,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
       <SafeAreaView edges={["top"]} className="bg-green-600" />
 
       <LinearGradient
-        colors={["#2F7D5A", "#2B7A57", "#3A8F68"]}
+        colors={[appColors.primary, appColors.primaryDark, appColors.primaryLight]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         className="overflow-hidden"
@@ -109,9 +110,9 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
               onPress={() => navigation.navigate("Wishlist")}
               className="relative w-11 h-11 rounded-full bg-white/90 items-center justify-center mr-3"
             >
-              <Heart size={22} color="#16A34A" strokeWidth={2.5} />
+              <Heart size={22} color={appColors.primary} strokeWidth={2.5} />
               {wishlist.length > 0 && (
-                <View className="absolute -top-1 -right-1 h-5 min-w-[20px] rounded-full bg-[#ffc107] px-1.5 items-center justify-center">
+                <View className="absolute -top-1 -right-1 h-5 min-w-[20px] rounded-full bg-secondary px-1.5 items-center justify-center">
                   <Text className="text-[10px] font-bold text-slate-900">
                     {wishlist.length > 99 ? '99+' : wishlist.length}
                   </Text>
@@ -143,7 +144,7 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
             className="absolute top-20 right-4 w-56 bg-white rounded-3xl overflow-hidden border border-gray-100"
             style={{
               elevation: 12,
-              shadowColor: "#000",
+              shadowColor: appColors.black,
               shadowOpacity: 0.15,
               shadowRadius: 15,
               shadowOffset: {
@@ -173,13 +174,13 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
               }}
             >
               <View className="flex-row items-center">
-                <User size={20} color="#16A34A" />
+                <User size={20} color={appColors.primary} />
                 <Text className="ml-3 text-gray-800 text-[15px] font-semibold">
                   Profile
                 </Text>
               </View>
 
-              <ChevronRight size={18} color="#9CA3AF" />
+              <ChevronRight size={18} color={appColors.disabled} />
             </TouchableOpacity>
 
             {/* Logout */}
@@ -192,13 +193,13 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
               }}
             >
               <View className="flex-row items-center">
-                <LogOut size={20} color="#EF4444" />
+                <LogOut size={20} color={appColors.danger} />
                 <Text className="ml-3 text-red-500 text-[15px] font-semibold">
                   Logout
                 </Text>
               </View>
 
-              <ChevronRight size={18} color="#9CA3AF" />
+              <ChevronRight size={18} color={appColors.disabled} />
             </TouchableOpacity>
           </View>
         </TouchableWithoutFeedback>

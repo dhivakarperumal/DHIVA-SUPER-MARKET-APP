@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, {
   useContext,
   useEffect,
@@ -171,7 +172,7 @@ export const CartScreen = () => {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-slate-50">
-        <ActivityIndicator size="large" color="#16a34a" />
+        <ActivityIndicator size="large" color={appColors.primary} />
 
         <Text className="mt-4 text-slate-500">
           Loading Cart...
@@ -192,7 +193,7 @@ export const CartScreen = () => {
 
           <ShoppingCart
             size={55}
-            color="#16a34a"
+            color={appColors.primary}
           />
 
         </View>
@@ -234,7 +235,7 @@ export const CartScreen = () => {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              colors={["#16a34a"]}
+              colors={[appColors.primary]}
             />
           }
           contentContainerStyle={{
@@ -248,25 +249,25 @@ export const CartScreen = () => {
                 className="bg-white rounded-2xl p-4 flex-row justify-between items-center shadow-sm"
                 style={{
                   elevation: 2,
-                  shadowColor: "#000",
+                  shadowColor: appColors.black,
                   shadowOpacity: 0.05,
                   shadowRadius: 5,
                   shadowOffset: { width: 0, height: 2 },
                 }}
               >
                 <Text className="text-lg font-bold text-slate-900">Budget Settings</Text>
-                {showBudgetSettings ? <ChevronUp size={24} color="#16a34a" /> : <ChevronDown size={24} color="#16a34a" />}
+                {showBudgetSettings ? <ChevronUp size={24} color={appColors.primary} /> : <ChevronDown size={24} color={appColors.primary} />}
               </TouchableOpacity>
 
               {showBudgetSettings && (
                 <View className="mt-2 rounded-[1.75rem] border border-green-100 bg-white p-4">
                   <View className="flex-row items-center gap-3">
                     <TouchableOpacity onPress={() => { setLocalBudgetMode(false); updateBudget(false, localBudgetAmount); }} className="flex-row items-center gap-2">
-                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: '#d1fae5', backgroundColor: !localBudgetMode ? '#0e6827' : '#fff' }} />
+                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: appColors.successMintBackground, backgroundColor: !localBudgetMode ? appColors.primaryDark : appColors.white }} />
                       <Text className="text-sm font-medium text-slate-700">Without Budget</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={() => { setLocalBudgetMode(true); updateBudget(true, localBudgetAmount); }} className="flex-row items-center gap-2">
-                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: '#d1fae5', backgroundColor: localBudgetMode ? '#0e6827' : '#fff' }} />
+                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: appColors.successMintBackground, backgroundColor: localBudgetMode ? appColors.primaryDark : appColors.white }} />
                       <Text className="text-sm font-medium text-slate-700">With Budget</Text>
                     </TouchableOpacity>
                   </View>
@@ -275,17 +276,17 @@ export const CartScreen = () => {
                     <View className="mt-4 flex-row gap-2 items-center">
                       <View style={{ flex: 1 }}>
                         <View style={{ position: 'relative' }}>
-                          <Text style={{ position: 'absolute', left: 12, top: 10, color: '#94a3b8' }}>₹</Text>
+                          <Text style={{ position: 'absolute', left: 12, top: 10, color: appColors.mutedLight }}>₹</Text>
                           <TextInput
                             keyboardType="numeric"
                             value={String(localBudgetAmount)}
                             onChangeText={(t) => setLocalBudgetAmount(Number(t))}
                             placeholder="Enter budget"
-                            style={{ paddingLeft: 24, borderRadius: 12, borderWidth: 1, borderColor: '#e5e7eb', height: 44 }}
+                            style={{ paddingLeft: 24, borderRadius: 12, borderWidth: 1, borderColor: appColors.grayLine, height: 44 }}
                           />
                         </View>
                       </View>
-                      <TouchableOpacity onPress={async () => { await updateBudget(true, localBudgetAmount); }} className="rounded-xl bg-[#0e6827] px-4 py-2">
+                      <TouchableOpacity onPress={async () => { await updateBudget(true, localBudgetAmount); }} className="rounded-xl bg-primary-dark px-4 py-2">
                         <Text className="text-sm font-semibold text-white">Save</Text>
                       </TouchableOpacity>
                     </View>
@@ -298,7 +299,7 @@ export const CartScreen = () => {
                       </View>
                       <View className="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
                         <View
-                          className={`${subtotal > localBudgetAmount ? 'bg-red-500' : subtotal === localBudgetAmount ? 'bg-amber-500' : 'bg-[#0e6827]'}`}
+                          className={`${subtotal > localBudgetAmount ? 'bg-red-500' : subtotal === localBudgetAmount ? 'bg-amber-500' : 'bg-primary-dark'}`}
                           style={{ width: `${Math.min((subtotal / (localBudgetAmount || 1)) * 100, 100)}%`, height: '100%' }}
                         />
                       </View>
@@ -323,7 +324,7 @@ export const CartScreen = () => {
               className="bg-white rounded-3xl p-4 mb-4"
               style={{
                 elevation: 4,
-                shadowColor: "#000",
+                shadowColor: appColors.black,
                 shadowOpacity: 0.08,
                 shadowRadius: 8,
                 shadowOffset: {
@@ -409,7 +410,7 @@ export const CartScreen = () => {
 
                         <Minus
                           size={18}
-                          color="#15803d"
+                          color={appColors.primary}
                         />
 
                       </TouchableOpacity>
@@ -435,7 +436,7 @@ export const CartScreen = () => {
 
                         <Plus
                           size={18}
-                          color="#15803d"
+                          color={appColors.primary}
                         />
 
                       </TouchableOpacity>
@@ -453,7 +454,7 @@ export const CartScreen = () => {
 
                       <Trash2
                         size={20}
-                        color="#ef4444"
+                        color={appColors.danger}
                       />
 
                     </TouchableOpacity>
@@ -475,7 +476,7 @@ export const CartScreen = () => {
           className="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl px-5 pt-5 pb-24 mb-5"
           style={{
             elevation: 18,
-            shadowColor: "#000",
+            shadowColor: appColors.black,
             shadowOpacity: 0.12,
             shadowRadius: 12,
             shadowOffset: {
@@ -509,7 +510,7 @@ export const CartScreen = () => {
 
               <TouchableOpacity 
                 onPress={() => navigation.navigate("Checkout")}
-                className="bg-[#0e6827] mt-4 py-4 mb-4 rounded-xl items-center"
+                className="bg-primary-dark mt-4 py-4 mb-4 rounded-xl items-center"
               >
                 <Text className="text-white  font-bold text-lg">Proceed to Checkout</Text>
               </TouchableOpacity>

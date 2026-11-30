@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 export const banners = [
   {
     id: 1,
@@ -6,7 +7,7 @@ export const banners = [
     desc: "🌿 Freshness Guaranteed • Shop Today",
     button: "Shop",
     image: require("../../assets/images/bannersm1.png"),
-    colors: ["#ECFDF5", "#BBF7D0"],
+    colors: [appColors.successPale, appColors.successBorder],
   },
   {
     id: 2,
@@ -15,7 +16,7 @@ export const banners = [
     desc: "💰 Save More • Shop Smarter",
     button: "Shop",
     image: require("../../assets/images/banner2.png"),
-    colors: ["#FEFCE8", "#FDE68A"],
+    colors: [appColors.warningSurface, appColors.warningBorder],
   },
   {
     id: 3,
@@ -24,7 +25,7 @@ export const banners = [
     desc: "🛍️ Premium Groceries • Affordable Prices",
     button: "Shop",
     image: require("../../assets/images/bannersm4.png"),
-    colors: ["#FFF7ED", "#FED7AA"],
+    colors: [appColors.accentSurface, appColors.accentBorder],
   },
   {
     id: 4,
@@ -33,6 +34,6 @@ export const banners = [
     desc: "🚚 Fast Delivery • Fresh Every Day",
     button: "Order",
     image: require("../../assets/images/withoubgbanner3.png"),
-    colors: ["#EFF6FF", "#BFDBFE"],
+    colors: [appColors.infoSurface, appColors.infoBorder],
   },
 ];

@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useRef } from 'react';
 import {
   View,
@@ -109,7 +110,7 @@ const ContactButton = ({
       <Text className="text-xs text-slate-400 mb-0.5">{label}</Text>
       <Text className="text-slate-800 font-semibold">{value}</Text>
     </View>
-    <ChevronRight size={18} color="#94a3b8" />
+    <ChevronRight size={18} color={appColors.mutedLight} />
   </TouchableOpacity>
 );
 
@@ -135,7 +136,7 @@ export const AboutScreen = () => {
 
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-slate-50">
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
 
       {/* ── Header ── */}
       <View className="bg-green-600 pb-10 px-4 pt-4 rounded-b-[40px]">
@@ -143,7 +144,7 @@ export const AboutScreen = () => {
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center">
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white">About Us</Text>
           <View className="w-10" />
@@ -157,12 +158,12 @@ export const AboutScreen = () => {
             <Animated.View
               style={{ transform: [{ scale: scaleAnim }] }}
               className="w-24 h-24 bg-white rounded-3xl items-center justify-center shadow-lg mb-4">
-              <ShoppingCart size={48} color="#16a34a" />
+              <ShoppingCart size={48} color={appColors.primary} />
             </Animated.View>
           </TouchableOpacity>
           <Text className="text-3xl font-bold text-white mb-1">DHIVA SUPER MARKET</Text>
           <View className="flex-row items-center bg-white/20 px-4 py-1.5 rounded-full">
-            <Star size={14} color="#fbbf24" fill="#fbbf24" />
+            <Star size={14} color={appColors.warningLight} fill={appColors.warningLight} />
             <Text className="text-white text-sm font-semibold ml-1.5">
               Your Trusted Shopping Partner
             </Text>
@@ -179,7 +180,7 @@ export const AboutScreen = () => {
         <View className="bg-white rounded-3xl p-5 shadow-sm shadow-slate-200/50 mb-6 mt-2">
           <View className="flex-row items-center mb-3">
             <View className="w-8 h-8 bg-green-50 rounded-full items-center justify-center mr-3">
-              <Zap size={18} color="#16a34a" />
+              <Zap size={18} color={appColors.primary} />
             </View>
             <Text className="text-lg font-bold text-slate-900">Our Mission</Text>
           </View>
@@ -199,28 +200,28 @@ export const AboutScreen = () => {
         <View className="bg-white rounded-3xl p-2 shadow-sm shadow-slate-200/50 mb-6">
           <InfoRow
             icon={Award}
-            iconColor="#f59e0b"
+            iconColor={appColors.warning}
             iconBg="bg-amber-50"
             label="Version"
             value={`v${APP_VERSION} (Build ${BUILD_NUMBER})`}
           />
           <InfoRow
             icon={Globe}
-            iconColor="#3b82f6"
+            iconColor={appColors.info}
             iconBg="bg-blue-50"
             label="Platform"
             value="Android & iOS"
           />
           <InfoRow
             icon={Shield}
-            iconColor="#16a34a"
+            iconColor={appColors.primary}
             iconBg="bg-green-50"
             label="Developer"
             value="Q Techx Solutions"
           />
           <View className="flex-row items-center p-4">
             <View className="w-10 h-10 rounded-full bg-pink-50 items-center justify-center mr-4">
-              <Heart size={20} color="#ec4899" />
+              <Heart size={20} color={appColors.pink} />
             </View>
             <View className="flex-1">
               <Text className="text-xs text-slate-500 mb-0.5">Made With</Text>
@@ -236,42 +237,42 @@ export const AboutScreen = () => {
         <View className="flex-row flex-wrap justify-between mb-6">
           <FeatureCard
             icon={Truck}
-            iconColor="#f97316"
+            iconColor={appColors.accent}
             iconBg="bg-orange-50"
             title="Fast Delivery"
             subtitle="Get groceries delivered to your door within hours"
           />
           <FeatureCard
             icon={Shield}
-            iconColor="#16a34a"
+            iconColor={appColors.primary}
             iconBg="bg-green-50"
             title="Secure Payment"
             subtitle="100% safe & encrypted payment gateway"
           />
           <FeatureCard
             icon={Star}
-            iconColor="#f59e0b"
+            iconColor={appColors.warning}
             iconBg="bg-amber-50"
             title="Best Deals"
             subtitle="Exclusive discounts and combo offers daily"
           />
           <FeatureCard
             icon={Users}
-            iconColor="#8b5cf6"
+            iconColor={appColors.purpleLight}
             iconBg="bg-purple-50"
             title="Community"
             subtitle="Trusted by 10,000+ happy shoppers"
           />
           <FeatureCard
             icon={Headphones}
-            iconColor="#3b82f6"
+            iconColor={appColors.info}
             iconBg="bg-blue-50"
             title="24/7 Support"
             subtitle="We're here whenever you need us"
           />
           <FeatureCard
             icon={Zap}
-            iconColor="#ec4899"
+            iconColor={appColors.pink}
             iconBg="bg-pink-50"
             title="Smart Lists"
             subtitle="AI-powered shopping lists & recommendations"
@@ -284,7 +285,7 @@ export const AboutScreen = () => {
         </Text>
         <ContactButton
           icon={Globe}
-          iconColor="#16a34a"
+          iconColor={appColors.primary}
           iconBg="bg-green-50"
           label="Website"
           value="www.qtechx.com"
@@ -292,7 +293,7 @@ export const AboutScreen = () => {
         />
         <ContactButton
           icon={Mail}
-          iconColor="#3b82f6"
+          iconColor={appColors.info}
           iconBg="bg-blue-50"
           label="Email Support"
           value="support@qtechx.com"
@@ -300,7 +301,7 @@ export const AboutScreen = () => {
         />
         <ContactButton
           icon={Phone}
-          iconColor="#f97316"
+          iconColor={appColors.accent}
           iconBg="bg-orange-50"
           label="Phone"
           value="+91 98765 43210"

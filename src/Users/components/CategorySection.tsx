@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, Image, TouchableOpacity, Animated, Dimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -102,7 +103,7 @@ export const CategorySection = () => {
           className="w-full bg-white rounded-2xl border border-gray-100 items-center"
           style={{
             elevation: 4,
-            shadowColor: "#000",
+            shadowColor: appColors.black,
             shadowOpacity: 0.08,
             shadowRadius: 12,
             shadowOffset: { width: 0, height: 6 },
@@ -129,7 +130,7 @@ export const CategorySection = () => {
               marginTop: 6,
               fontSize: labelSize,
               fontWeight: '800',
-              color: '#1f2937',
+              color: appColors.textMuted,
               textAlign: 'center',
               lineHeight: labelSize + 3,
               width: '100%',
@@ -150,7 +151,7 @@ export const CategorySection = () => {
         width: SKELETON_WIDTH,
         opacity: pulseAnim,
         elevation: 2,
-        shadowColor: "#000",
+        shadowColor: appColors.black,
         shadowOpacity: 0.05,
         shadowRadius: 5,
         shadowOffset: { width: 0, height: 2 },

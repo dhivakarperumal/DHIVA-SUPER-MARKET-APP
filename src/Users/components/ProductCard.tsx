@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useState } from 'react';
 import {
     View,
@@ -140,7 +141,7 @@ const ProductCard: React.FC<{
                 className="bg-white rounded-2xl border border-gray-200 overflow-hidden flex-1 mx-1.5 mb-4"
                 style={{
                     elevation: 6,
-                    shadowColor: "#000",
+                    shadowColor: appColors.black,
                     shadowOpacity: 0.08,
                     shadowRadius: 10,
                     shadowOffset: {
@@ -166,7 +167,7 @@ const ProductCard: React.FC<{
 
                     {/* Heart icon top-right */}
                     <TouchableOpacity onPress={handleToggleWishlist} className="absolute top-2 right-2 z-20 bg-white p-2 rounded-full shadow">
-                        <Heart size={18} color={isInWishlist ? '#ef4444' : '#9ca3af'} />
+                        <Heart size={18} color={isInWishlist ? appColors.danger : appColors.disabled} />
                     </TouchableOpacity>
 
 
@@ -184,7 +185,7 @@ const ProductCard: React.FC<{
 
                         {/* {parseFloat(String(product.rating || '0')) > 0 && (
                         <View className="flex-row items-center gap-1 mb-2">
-                            <Star size={14} color="#fbbf24" fill="#fbbf24" />
+                            <Star size={14} color={appColors.warningLight} fill={appColors.warningLight} />
                             <Text className="text-xs font-semibold text-slate-700">
                                 {parseFloat(String(product.rating || '0')).toFixed(1)}
                             </Text>
@@ -194,7 +195,7 @@ const ProductCard: React.FC<{
 
                         {mrpBelow ? (
                             <View className="mb-2">
-                                <Text className="text-xl font-extrabold text-[#2F7D5A]">
+                                <Text className="text-xl font-extrabold text-primary">
                                     ₹{sellingPrice.toFixed(2)}
                                 </Text>
 
@@ -206,7 +207,7 @@ const ProductCard: React.FC<{
                             </View>
                         ) : (
                             <View className="flex-row items-center gap-2 mb-2">
-                                <Text className="text-xl font-extrabold text-[#2F7D5A]">
+                                <Text className="text-xl font-extrabold text-primary">
                                     ₹{sellingPrice.toFixed(2)}
                                 </Text>
 

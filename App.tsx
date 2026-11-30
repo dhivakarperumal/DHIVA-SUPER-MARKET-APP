@@ -1,3 +1,4 @@
+import appColors from './src/theme/colors.json';
 import "./global.css";
 import React, { useContext } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
@@ -33,11 +34,11 @@ const RootNavigator = () => {
   if (isLoading) {
     return (
       <LinearGradient
-        colors={['#2F7D5A', '#2B7A57', '#1d503b']}
+        colors={[appColors.primary, appColors.primaryDark, appColors.primaryDark]}
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
       >
-        <View style={{ alignItems: 'center', elevation: 12, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 15, shadowOffset: { width: 0, height: 8 } }}>
-          <View style={{ width: 110, height: 110, backgroundColor: '#ffffff', borderRadius: 32, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ alignItems: 'center', elevation: 12, shadowColor: appColors.black, shadowOpacity: 0.3, shadowRadius: 15, shadowOffset: { width: 0, height: 8 } }}>
+          <View style={{ width: 110, height: 110, backgroundColor: appColors.white, borderRadius: 32, justifyContent: 'center', alignItems: 'center' }}>
             <Image 
               source={require('./src/assets/images/logo.png')}
               style={{ width: 75, height: 75 }} 
@@ -45,10 +46,10 @@ const RootNavigator = () => {
             />
           </View>
         </View>
-        <Text style={{ marginTop: 24, fontSize: 32, fontWeight: '900', color: '#ffffff', letterSpacing: 1 }}>MarketApp</Text>
+        <Text style={{ marginTop: 24, fontSize: 32, fontWeight: '900', color: appColors.white, letterSpacing: 1 }}>MarketApp</Text>
         <Text style={{ marginTop: 6, fontSize: 16, color: 'rgba(255,255,255,0.85)', fontWeight: '500' }}>Freshness Delivered</Text>
         <View style={{ position: 'absolute', bottom: 70 }}>
-          <ActivityIndicator size="large" color="#ffffff" />
+          <ActivityIndicator size="large" color={appColors.white} />
         </View>
       </LinearGradient>
     );

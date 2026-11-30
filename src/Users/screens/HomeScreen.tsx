@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView, Text, ActivityIndicator, RefreshControl } from 'react-native';
 import { CategorySection } from '../components/CategorySection';
@@ -57,7 +58,7 @@ export const HomeScreen = () => {
     <ScrollView 
       className="flex-1 bg-slate-50"
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#16a34a"]} />
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} />
       }
     >
       <View className="pb-[120px]">
@@ -68,7 +69,7 @@ export const HomeScreen = () => {
         </View>
 
         {loading ? (
-           <ActivityIndicator size="large" color="#16a34a" className="my-8" />
+           <ActivityIndicator size="large" color={appColors.primary} className="my-8" />
         ) : (
           <>
             {/* Latest Products */}

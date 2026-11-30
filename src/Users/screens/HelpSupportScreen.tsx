@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +11,7 @@ export const HelpSupportScreen = () => {
 
   return (
     <View className="flex-1 bg-slate-50" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
 
       {/* ── Green Curved Header (same as Profile) ── */}
       <View
@@ -20,7 +21,7 @@ export const HelpSupportScreen = () => {
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center">
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white">Help & Support</Text>
           <View className="w-10" />
@@ -36,7 +37,7 @@ export const HelpSupportScreen = () => {
         {/* Intro Card */}
         <View className="bg-white rounded-3xl p-6 shadow-sm shadow-slate-200/50 items-center mb-6">
           <View className="w-20 h-20 rounded-full bg-green-50 border-4 border-white shadow-sm items-center justify-center mb-3">
-            <MessageCircleQuestion size={36} color="#16a34a" />
+            <MessageCircleQuestion size={36} color={appColors.primary} />
           </View>
           <Text className="text-2xl font-bold text-slate-900 mb-1">How can we help?</Text>
           <Text className="text-slate-500 text-center text-sm leading-5">
@@ -51,35 +52,35 @@ export const HelpSupportScreen = () => {
 
         <TouchableOpacity className="flex-row items-center bg-white p-4 mb-3 rounded-2xl shadow-sm border border-slate-100">
           <View className="w-12 h-12 rounded-full bg-green-50 items-center justify-center mr-4">
-            <MessageCircleQuestion size={24} color="#16a34a" />
+            <MessageCircleQuestion size={24} color={appColors.primary} />
           </View>
           <View className="flex-1">
             <Text className="text-base font-bold text-slate-800 mb-0.5">FAQs</Text>
             <Text className="text-slate-500 text-xs">Find answers to common questions</Text>
           </View>
-          <ChevronRight size={20} color="#94a3b8" />
+          <ChevronRight size={20} color={appColors.mutedLight} />
         </TouchableOpacity>
 
         <TouchableOpacity className="flex-row items-center bg-white p-4 mb-3 rounded-2xl shadow-sm border border-slate-100">
           <View className="w-12 h-12 rounded-full bg-blue-50 items-center justify-center mr-4">
-            <PhoneCall size={24} color="#3b82f6" />
+            <PhoneCall size={24} color={appColors.info} />
           </View>
           <View className="flex-1">
             <Text className="text-base font-bold text-slate-800 mb-0.5">Contact Us</Text>
             <Text className="text-slate-500 text-xs">Reach out to our customer support</Text>
           </View>
-          <ChevronRight size={20} color="#94a3b8" />
+          <ChevronRight size={20} color={appColors.mutedLight} />
         </TouchableOpacity>
 
         <TouchableOpacity className="flex-row items-center bg-white p-4 mb-3 rounded-2xl shadow-sm border border-slate-100">
           <View className="w-12 h-12 rounded-full bg-purple-50 items-center justify-center mr-4">
-            <FileText size={24} color="#a855f7" />
+            <FileText size={24} color={appColors.purple} />
           </View>
           <View className="flex-1">
             <Text className="text-base font-bold text-slate-800 mb-0.5">Terms & Conditions</Text>
             <Text className="text-slate-500 text-xs">Read our policies and guidelines</Text>
           </View>
-          <ChevronRight size={20} color="#94a3b8" />
+          <ChevronRight size={20} color={appColors.mutedLight} />
         </TouchableOpacity>
 
       </ScrollView>

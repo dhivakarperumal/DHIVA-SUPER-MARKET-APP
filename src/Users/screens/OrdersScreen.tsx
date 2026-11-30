@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState, useContext } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Image, TextInput, Modal, ActivityIndicator, StatusBar, RefreshControl } from "react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -70,25 +71,25 @@ const StatusBadge = ({ status }: { status: string }) => {
         return {
           classes: "bg-emerald-50 border-emerald-200",
           textClass: "text-emerald-600",
-          icon: <CheckCircle size={14} color="#059669" />,
+          icon: <CheckCircle size={14} color={appColors.successStrong} />,
         };
       case "shipped":
         return {
           classes: "bg-blue-50 border-blue-200",
           textClass: "text-blue-600",
-          icon: <Truck size={14} color="#2563eb" />,
+          icon: <Truck size={14} color={appColors.infoDark} />,
         };
       case "processing":
         return {
           classes: "bg-amber-50 border-amber-200",
           textClass: "text-amber-600",
-          icon: <Clock size={14} color="#d97706" />,
+          icon: <Clock size={14} color={appColors.accentDark} />,
         };
       default:
         return {
           classes: "bg-gray-50 border-gray-200",
           textClass: "text-gray-600",
-          icon: <Package size={14} color="#4b5563" />,
+          icon: <Package size={14} color={appColors.grayText} />,
         };
     }
   };
@@ -192,8 +193,8 @@ export const OrdersScreen = () => {
   };
 
   return (
-    <View className="flex-1 bg-[#FDFBF7]" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+    <View className="flex-1 bg-background-paper" style={{ paddingBottom: insets.bottom }}>
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
       {/* Premium Header */}
       <View 
         className="bg-green-600 pb-5 px-4 rounded-b-[40px] z-10 shadow-sm shadow-green-700/20"
@@ -204,14 +205,14 @@ export const OrdersScreen = () => {
             onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate("Main", { screen: "Home" })} 
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center mr-4"
           >
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white">My Orders</Text>
         </View>
         <View className="flex-row items-center gap-2">
           <TextInput
             placeholder="Enter Order ID"
-            placeholderTextColor="#cbd5e1"
+            placeholderTextColor={appColors.borderStrong}
             className="flex-1 px-4 py-3 border border-green-500 rounded-xl bg-white/10 text-white font-medium"
             value={trackOrderId}
             onChangeText={setTrackOrderId}
@@ -227,14 +228,14 @@ export const OrdersScreen = () => {
 
       {loading ? (
         <View className="flex-1 justify-center items-center">
-           <ActivityIndicator size="large" color="#0e6827" />
+           <ActivityIndicator size="large" color={appColors.primaryDark} />
         </View>
       ) : (
         <ScrollView 
           className="flex-1 p-4" 
           contentContainerStyle={{ paddingBottom: 40 }}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#16a34a"]} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} />
           }
         >
           {orders.length === 0 ? (
@@ -246,7 +247,7 @@ export const OrdersScreen = () => {
                 onPress={() => openOrderDetails(order)}
                 className="bg-white rounded-3xl border border-green-100 shadow-sm mb-4 overflow-hidden"
               >
-                <View className="h-1.5 w-full" style={{ backgroundColor: '#0e6827' }}></View>
+                <View className="h-1.5 w-full" style={{ backgroundColor: appColors.primaryDark }}></View>
 
                 <View className="p-5">
                   <View className="flex-row justify-between mb-3 border-b border-gray-100 pb-3">
@@ -265,7 +266,7 @@ export const OrdersScreen = () => {
                   </View>
                   <View className="flex-row justify-between pt-2">
                     <Text className="font-bold text-gray-800 text-base">Total Amount</Text>
-                    <Text className="font-bold text-[#0e6827] text-lg">
+                    <Text className="font-bold text-primary-dark text-lg">
                       ₹{order.total_amount}
                     </Text>
                   </View>
@@ -286,7 +287,7 @@ export const OrdersScreen = () => {
                     </View>
                   ))}
                   {order.items?.length > 2 && (
-                    <Text className="text-xs text-[#0e6827] font-semibold mt-1">+{order.items.length - 2} more items</Text>
+                    <Text className="text-xs text-primary-dark font-semibold mt-1">+{order.items.length - 2} more items</Text>
                   )}
                 </View>
               </TouchableOpacity>
@@ -298,18 +299,18 @@ export const OrdersScreen = () => {
       {/* POPUP Modal */}
       <Modal visible={showPopup} animationType="slide" transparent={true} onRequestClose={() => setShowPopup(false)}>
         <View className="flex-1 bg-black/50 justify-end">
-          <View className="bg-[#f7f8f3] rounded-t-3xl h-[90%] overflow-hidden">
-            <View className="flex-row justify-between items-center px-6 py-5 bg-[#0e6827]">
+          <View className="bg-background-warm rounded-t-3xl h-[90%] overflow-hidden">
+            <View className="flex-row justify-between items-center px-6 py-5 bg-primary-dark">
               <Text className="text-xl font-bold text-white">Order Details</Text>
               <TouchableOpacity onPress={() => setShowPopup(false)}>
-                <XCircle size={28} color="#fff" />
+                <XCircle size={28} color={appColors.white} />
               </TouchableOpacity>
             </View>
 
             <ScrollView className="flex-1 p-5" contentContainerStyle={{ paddingBottom: 40 }}>
               {loadingOrder ? (
                  <View className="flex-1 justify-center items-center py-20">
-                    <ActivityIndicator size="large" color="#0e6827" />
+                    <ActivityIndicator size="large" color={appColors.primaryDark} />
                  </View>
               ) : selectedOrder ? (
                 <>
@@ -321,7 +322,7 @@ export const OrdersScreen = () => {
                         {selectedOrder.status?.toLowerCase() === "cancelled" ? (
                           <View className="items-center flex-1">
                             <View className="w-10 h-10 rounded-full items-center justify-center bg-red-100">
-                              <XCircle size={18} color="#dc2626" />
+                              <XCircle size={18} color={appColors.dangerDark} />
                             </View>
                             <Text className="font-bold text-red-600 mt-2 text-center text-[10px]">Cancelled</Text>
                           </View>
@@ -329,31 +330,31 @@ export const OrdersScreen = () => {
                           <>
                             <View className="items-center flex-1">
                               <View className="w-10 h-10 rounded-full items-center justify-center bg-green-100">
-                                <Package size={18} color="#0e6827" />
+                                <Package size={18} color={appColors.primaryDark} />
                               </View>
                               <Text className="font-bold text-gray-800 mt-2 text-center text-[10px]">Placed</Text>
                             </View>
                             <View className="items-center flex-1">
                               <View className={`w-10 h-10 rounded-full items-center justify-center ${["packing", "shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "bg-green-100" : "bg-white border border-gray-200"}`}>
-                                <Package size={18} color={["packing", "shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "#0e6827" : "#9ca3af"} />
+                                <Package size={18} color={["packing", "shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? appColors.primaryDark : appColors.disabled} />
                               </View>
                               <Text className={`font-bold mt-2 text-center text-[10px] ${["packing", "shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "text-gray-800" : "text-gray-400"}`}>Packing</Text>
                             </View>
                             <View className="items-center flex-1">
                               <View className={`w-10 h-10 rounded-full items-center justify-center ${["shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "bg-green-100" : "bg-white border border-gray-200"}`}>
-                                <Truck size={18} color={["shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "#0e6827" : "#9ca3af"} />
+                                <Truck size={18} color={["shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? appColors.primaryDark : appColors.disabled} />
                               </View>
                               <Text className={`font-bold mt-2 text-center text-[10px] ${["shipped", "shipping", "out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "text-gray-800" : "text-gray-400"}`}>Shipping</Text>
                             </View>
                             <View className="items-center flex-1">
                               <View className={`w-10 h-10 rounded-full items-center justify-center ${["out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "bg-green-100" : "bg-white border border-gray-200"}`}>
-                                <Truck size={18} color={["out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "#0e6827" : "#9ca3af"} />
+                                <Truck size={18} color={["out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? appColors.primaryDark : appColors.disabled} />
                               </View>
                               <Text className={`font-bold mt-2 text-center text-[10px] ${["out for delivery", "delivered"].includes(selectedOrder.status?.toLowerCase()) ? "text-gray-800" : "text-gray-400"}`}>Out for Del</Text>
                             </View>
                             <View className="items-center flex-1">
                               <View className={`w-10 h-10 rounded-full items-center justify-center ${selectedOrder.status?.toLowerCase() === "delivered" ? "bg-green-100" : "bg-white border border-gray-200"}`}>
-                                <CheckCircle size={18} color={selectedOrder.status?.toLowerCase() === "delivered" ? "#0e6827" : "#9ca3af"} />
+                                <CheckCircle size={18} color={selectedOrder.status?.toLowerCase() === "delivered" ? appColors.primaryDark : appColors.disabled} />
                               </View>
                               <Text className={`font-bold mt-2 text-center text-[10px] ${selectedOrder.status?.toLowerCase() === "delivered" ? "text-gray-800" : "text-gray-400"}`}>Delivered</Text>
                             </View>
@@ -388,7 +389,7 @@ export const OrdersScreen = () => {
                       )}
                       <View className="flex-row justify-between pt-2">
                         <Text className="font-bold text-gray-800">Total Paid</Text>
-                        <Text className="font-bold text-[#0e6827]">₹{selectedOrder.total_amount}</Text>
+                        <Text className="font-bold text-primary-dark">₹{selectedOrder.total_amount}</Text>
                       </View>
                     </View>
                   </View>
@@ -424,7 +425,7 @@ export const OrdersScreen = () => {
                          <Image source={{ uri: getImageUrl(item) }} className="w-20 h-24 rounded-xl bg-gray-50" />
                          <View className="flex-1">
                             <Text className="font-bold text-gray-800 text-base" numberOfLines={2}>{item.product_name || item.name}</Text>
-                            <Text className="font-bold text-[#0e6827] mt-1">₹{item.price}</Text>
+                            <Text className="font-bold text-primary-dark mt-1">₹{item.price}</Text>
                             <View className="mt-2 flex-row gap-4">
                               <Text className="text-gray-500 text-xs font-medium">Qty: {item.quantity}</Text>
                               {(item.color || item.variant_color) && (

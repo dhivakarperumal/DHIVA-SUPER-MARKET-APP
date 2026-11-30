@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const appColors = require("./src/theme/colors.json");
+
 module.exports = {
   // NOTE: Update this to include the paths to all files that contain Nativewind classes.
   content: ["./App.tsx", "./src/**/*.{js,jsx,ts,tsx}"],
@@ -7,41 +9,44 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#0a4731',
-          light: '#14805e',
-          dark: '#01352c',
+          DEFAULT: appColors.primary,
+          light: appColors.primaryLight,
+          dark: appColors.primaryDark,
+          deep: appColors.primaryDeep,
         },
         secondary: {
-          DEFAULT: '#facc15',
-          light: '#fef08a',
-          dark: '#eab308',
+          DEFAULT: appColors.secondary,
+          light: appColors.secondaryLight,
+          dark: appColors.secondaryDark,
         },
-        accent: '#f97316',
-        success: '#22c55e',
-        warning: '#facc15',
-        danger: '#ef4444',
-        background: '#f8fafc',
-        surface: '#ffffff',
-        border: '#e2e8f0',
-        muted: '#64748b',
+        accent: appColors.accent,
+        hover: appColors.hover,
+        success: appColors.success,
+        warning: appColors.warning,
+        danger: appColors.danger,
+        info: appColors.info,
+        background: {
+          DEFAULT: appColors.background,
+          soft: appColors.backgroundSoft,
+          warm: appColors.backgroundWarm,
+          paper: appColors.backgroundPaper,
+        },
+        surface: appColors.surface,
+        border: {
+          DEFAULT: appColors.border,
+          strong: appColors.borderStrong,
+        },
+        muted: {
+          DEFAULT: appColors.muted,
+          light: appColors.mutedLight,
+          alt: appColors.mutedAlt,
+        },
         text: {
-          DEFAULT: '#0f172a',
-          light: '#475569',
+          DEFAULT: appColors.text,
+          light: appColors.textLight,
+          strong: appColors.textStrong,
         },
-        hover: '#0d9488',
-        green: {
-          50: '#eefcf4',
-          100: '#d7f7e3',
-          200: '#b2edce',
-          300: '#7edcb2',
-          400: '#4cc18f',
-          500: '#3A8F68', 
-          600: '#2F7D5A', 
-          700: '#2B7A57', 
-          800: '#236147',
-          900: '#1d503b',
-          950: '#0e2d21',
-        },
+        green: appColors.green,
       },
       fontFamily: {
         merriweather: ['Merriweather', 'serif'],

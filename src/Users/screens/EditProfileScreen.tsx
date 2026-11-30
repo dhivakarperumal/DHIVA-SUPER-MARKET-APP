@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useContext, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, TextInput, Switch, KeyboardAvoidingView, Platform } from 'react-native';
 import { ArrowLeft, Save } from 'lucide-react-native';
@@ -53,7 +54,7 @@ export const EditProfileScreen = () => {
     >
       <View className="flex-row items-center justify-between p-4 bg-white border-b border-slate-100 pt-12">
         <TouchableOpacity onPress={() => navigation.goBack()} className="w-10 h-10 items-center justify-center">
-          <ArrowLeft size={24} color="#0f172a" />
+          <ArrowLeft size={24} color={appColors.text} />
         </TouchableOpacity>
         <Text className="text-xl font-bold text-slate-900">Edit Profile</Text>
         <View className="w-10" />
@@ -99,8 +100,8 @@ export const EditProfileScreen = () => {
             <Switch
               value={budgetMode}
               onValueChange={setBudgetMode}
-              trackColor={{ false: '#cbd5e1', true: '#86efac' }}
-              thumbColor={budgetMode ? '#16a34a' : '#f8fafc'}
+              trackColor={{ false: appColors.borderStrong, true: appColors.successMint }}
+              thumbColor={budgetMode ? appColors.primary : appColors.background}
             />
           </View>
 

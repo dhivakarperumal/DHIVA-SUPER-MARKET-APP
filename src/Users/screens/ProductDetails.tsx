@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState, useRef, useContext } from 'react';
 import {
   View,
@@ -289,7 +290,7 @@ export const ProductDetails = () => {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
-        <ActivityIndicator size="large" color="#16a34a" />
+        <ActivityIndicator size="large" color={appColors.primary} />
       </View>
     );
   }
@@ -336,7 +337,7 @@ export const ProductDetails = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
 
       {/* Premium Header */}
       <View
@@ -348,7 +349,7 @@ export const ProductDetails = () => {
             onPress={() => navigation.goBack()}
             className="w-10 h-10 bg-white/20 rounded-full items-center justify-center mr-4"
           >
-            <ArrowLeft size={22} color="#ffffff" />
+            <ArrowLeft size={22} color={appColors.white} />
           </TouchableOpacity>
           <Text className="text-xl font-bold text-white pr-4">Product Details</Text>
         </View>
@@ -356,7 +357,7 @@ export const ProductDetails = () => {
           onPress={() => setWishlisted(!wishlisted)}
           className="w-10 h-10 bg-white/20 rounded-full items-center justify-center"
         >
-          <Heart size={20} color={wishlisted ? '#ef4444' : '#ffffff'} fill={wishlisted ? '#ef4444' : 'transparent'} />
+          <Heart size={20} color={wishlisted ? appColors.danger : appColors.white} fill={wishlisted ? appColors.danger : 'transparent'} />
         </TouchableOpacity>
       </View>
 
@@ -400,7 +401,7 @@ export const ProductDetails = () => {
           <View className="flex-row items-start justify-between mb-1">
             <Text className="text-xl font-bold text-slate-900 flex-1 pr-2">{product.name}</Text>
             <View className="flex-row items-center bg-amber-50 border border-amber-100 px-2.5 py-1 rounded-full">
-              <Star size={13} color="#f59e0b" fill="#f59e0b" />
+              <Star size={13} color={appColors.warning} fill={appColors.warning} />
               <Text className="text-xs font-bold text-amber-700 ml-1">{product.rating || '0.0'}</Text>
             </View>
           </View>
@@ -518,7 +519,7 @@ export const ProductDetails = () => {
               disabled={stock === 0}
               className={`flex-1 flex-row items-center justify-center border py-3.5 rounded-2xl ${stock === 0 ? 'bg-slate-100 border-slate-200' : 'bg-green-50 border-green-500'}`}
             >
-              <ShoppingCart size={18} color={stock === 0 ? "#94a3b8" : "#16a34a"} />
+              <ShoppingCart size={18} color={stock === 0 ? appColors.mutedLight : appColors.primary} />
               <Text className={`font-bold ml-2 ${stock === 0 ? 'text-slate-400' : 'text-green-700'}`}>Add to Cart</Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -574,7 +575,7 @@ export const ProductDetails = () => {
                 <View className="flex-row gap-2 mb-4">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <TouchableOpacity key={star} onPress={() => setRating(star)}>
-                      <Star size={26} color={star <= rating ? "#facc15" : "#cbd5e1"} fill={star <= rating ? "#facc15" : "transparent"} />
+                      <Star size={26} color={star <= rating ? appColors.secondary : appColors.borderStrong} fill={star <= rating ? appColors.secondary : "transparent"} />
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -615,7 +616,7 @@ export const ProductDetails = () => {
                 <View>
                   <View className="flex-row gap-0.5">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={16} color={star <= Math.round(reviewStats.average_rating) ? "#facc15" : "#e2e8f0"} fill={star <= Math.round(reviewStats.average_rating) ? "#facc15" : "transparent"} />
+                      <Star key={star} size={16} color={star <= Math.round(reviewStats.average_rating) ? appColors.secondary : appColors.border} fill={star <= Math.round(reviewStats.average_rating) ? appColors.secondary : "transparent"} />
                     ))}
                   </View>
                   <Text className="text-xs text-slate-500 mt-1">Based on {reviewStats.total_reviews} reviews</Text>
@@ -629,7 +630,7 @@ export const ProductDetails = () => {
                   return (
                     <View key={star} className="flex-row items-center gap-3">
                       <Text className="text-xs font-bold text-slate-600 w-3">{star}</Text>
-                      <Star color="#facc15" fill="#facc15" size={12} />
+                      <Star color={appColors.secondary} fill={appColors.secondary} size={12} />
                       <View className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <View className="h-full bg-green-500" style={{ width: `${percentage}%` }} />
                       </View>
@@ -648,7 +649,7 @@ export const ProductDetails = () => {
                           <Text className="font-bold text-slate-800 text-base">{review.user_name}</Text>
                           <View className="flex-row gap-0.5 mt-1">
                             {[1, 2, 3, 4, 5].map((star) => (
-                              <Star key={star} size={12} color={star <= review.rating ? "#facc15" : "#e2e8f0"} fill={star <= review.rating ? "#facc15" : "transparent"} />
+                              <Star key={star} size={12} color={star <= review.rating ? appColors.secondary : appColors.border} fill={star <= review.rating ? appColors.secondary : "transparent"} />
                             ))}
                           </View>
                         </View>

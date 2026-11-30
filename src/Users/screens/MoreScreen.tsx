@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useContext, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { User, ShoppingBag, Heart, ChevronRight, Settings, HelpCircle, LogOut, MapPin, Info } from 'lucide-react-native';
@@ -5,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { AuthContext } from '../../context/AuthContext';
 import { LogoutConfirmationModal } from '../components/LogoutConfirmationModal';
 
-const MoreItemCard = ({ icon: Icon, title, onPress, iconColor = "#16a34a", iconBg = "bg-green-50" }) => (
+const MoreItemCard = ({ icon: Icon, title, onPress, iconColor = appColors.primary, iconBg = "bg-green-50" }) => (
   <TouchableOpacity
     className="flex-row items-center justify-between bg-white p-4 mb-3 rounded-2xl shadow-sm shadow-slate-100 border border-slate-50"
     onPress={onPress}
@@ -17,7 +18,7 @@ const MoreItemCard = ({ icon: Icon, title, onPress, iconColor = "#16a34a", iconB
       <Text className="text-lg font-semibold text-slate-800">{title}</Text>
     </View>
     <View className="w-8 h-8 rounded-full bg-slate-50 items-center justify-center">
-      <ChevronRight size={18} color="#94a3b8" />
+      <ChevronRight size={18} color={appColors.mutedLight} />
     </View>
   </TouchableOpacity>
 );
@@ -32,7 +33,7 @@ export const MoreScreen = () => {
       {/* Modern Header */}
       <View className="bg-white pt-12 pb-6 px-6 rounded-b-3xl shadow-sm shadow-slate-100 mb-4 items-center">
         <View className="w-24 h-24 rounded-full bg-green-50 items-center justify-center mb-3 border-4 border-green-100">
-          <User size={40} color="#16a34a" />
+          <User size={40} color={appColors.primary} />
         </View>
         <Text className="text-2xl font-bold text-slate-900">{user?.username || 'Guest User'}</Text>
         <Text className="text-slate-500 font-medium mb-4">{user?.email || 'Welcome to DHIVA SUPER MARKET'}</Text>
@@ -55,21 +56,21 @@ export const MoreScreen = () => {
         <MoreItemCard
           icon={ShoppingBag}
           title="My Orders"
-          iconColor="#3b82f6"
+          iconColor={appColors.info}
           iconBg="bg-blue-50"
           onPress={() => navigation.navigate('Orders')}
         />
         <MoreItemCard
           icon={Heart}
           title="My Wishlist"
-          iconColor="#ec4899"
+          iconColor={appColors.pink}
           iconBg="bg-pink-50"
           onPress={() => navigation.navigate('Wishlist')}
         />
         <MoreItemCard
           icon={MapPin}
           title="Delivery Addresses"
-          iconColor="#f97316"
+          iconColor={appColors.accent}
           iconBg="bg-orange-50"
           onPress={() => navigation.navigate('Addresses')}
         />
@@ -81,21 +82,21 @@ export const MoreScreen = () => {
         <MoreItemCard
           icon={Settings}
           title="App Settings"
-          iconColor="#64748b"
+          iconColor={appColors.muted}
           iconBg="bg-slate-100"
           onPress={() => navigation.navigate('Settings')}
         />
         <MoreItemCard
           icon={HelpCircle}
           title="Help & Support"
-          iconColor="#8b5cf6"
+          iconColor={appColors.purpleLight}
           iconBg="bg-purple-50"
           onPress={() => navigation.navigate('HelpSupport')}
         />
         <MoreItemCard
           icon={Info}
           title="About DHIVA SUPER MARKET"
-          iconColor="#0ea5e9"
+          iconColor={appColors.sky}
           iconBg="bg-sky-50"
           onPress={() => navigation.navigate('About')}
         />
@@ -104,7 +105,7 @@ export const MoreScreen = () => {
           className="flex-row items-center justify-center bg-red-50 p-4 mt-6 mb-10 rounded-2xl border border-red-100"
           onPress={() => setLogoutModalVisible(true)}
         >
-          <LogOut size={22} color="#ef4444" className="mr-2" />
+          <LogOut size={22} color={appColors.danger} className="mr-2" />
           <Text className="text-red-500 font-bold text-lg">Log Out</Text>
         </TouchableOpacity>
       </ScrollView>

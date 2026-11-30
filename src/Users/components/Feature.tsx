@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useRef, useState } from "react";
 import {
   Truck,
@@ -19,36 +20,36 @@ const features = [
     Icon: Truck,
     title: "Fast Delivery",
     desc: "Delivered within 90 minutes",
-    colors: ["#EEFDF4", "#D9FBE7"],
-    iconColor: "#16A34A",
+    colors: [appColors.successPaleAlt, appColors.successBorderAlt],
+    iconColor: appColors.primary,
   },
   {
     Icon: ShieldCheck,
     title: "Fresh Quality",
     desc: "100% Fresh & Organic Products",
-    colors: ["#F0F8FF", "#DCEEFF"],
-    iconColor: "#2563EB",
+    colors: [appColors.infoPale, appColors.infoPaleBorder],
+    iconColor: appColors.infoDark,
   },
   {
     Icon: CreditCard,
     title: "Secure Payment",
     desc: "Safe Online Payments",
-    colors: ["#FFF9E8", "#FFEFC2"],
-    iconColor: "#D97706",
+    colors: [appColors.warningPale, appColors.warningPaleBorder],
+    iconColor: appColors.accentDark,
   },
   {
     Icon: RotateCcw,
     title: "Easy Returns",
     desc: "7 Days Easy Returns",
-    colors: ["#FFF3F8", "#FFDDEB"],
-    iconColor: "#DB2777",
+    colors: [appColors.pinkSurface, appColors.pinkBorder],
+    iconColor: appColors.pinkDark,
   },
   {
     Icon: Headphones,
     title: "24/7 Support",
     desc: "Always Ready to Help",
-    colors: ["#F7F3FF", "#E8DEFF"],
-    iconColor: "#7C3AED",
+    colors: [appColors.purpleSurface, appColors.purpleBorder],
+    iconColor: appColors.purpleDark,
   },
 ];
 
@@ -121,7 +122,7 @@ export const Features = () => {
                       width: 65,
                       height: 65,
                       borderRadius: 20,
-                      backgroundColor: "#fff",
+                      backgroundColor: appColors.white,
                       justifyContent: "center",
                       alignItems: "center",
                       elevation: 4,
@@ -139,7 +140,7 @@ export const Features = () => {
                       style={{
                         fontSize: 20,
                         fontWeight: "700",
-                        color: "#1F2937",
+                        color: appColors.textMuted,
                       }}
                     >
                       {item.title}
@@ -149,7 +150,7 @@ export const Features = () => {
                       style={{
                         marginTop: 8,
                         fontSize: 14,
-                        color: "#6B7280",
+                        color: appColors.mutedAlt,
                         lineHeight: 22,
                       }}
                     >
@@ -161,7 +162,7 @@ export const Features = () => {
                 <View
                   style={{
                     alignSelf: "flex-end",
-                    backgroundColor: "#fff",
+                    backgroundColor: appColors.white,
                     paddingHorizontal: 15,
                     paddingVertical: 8,
                     borderRadius: 20,

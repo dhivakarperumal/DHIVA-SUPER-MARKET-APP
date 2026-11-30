@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -163,7 +164,7 @@ export const ComboScreen = () => {
 
           {/* Wishlist Button */}
           <TouchableOpacity className="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md">
-            <Heart size={16} color="#ef4444" />
+            <Heart size={16} color={appColors.danger} />
           </TouchableOpacity>
         </View>
 
@@ -176,7 +177,7 @@ export const ComboScreen = () => {
                 {item.name}
               </Text>
               <View className="flex-row items-center gap-1">
-                <Star size={12} color="#eab308" fill="#eab308" />
+                <Star size={12} color={appColors.secondaryDark} fill={appColors.secondaryDark} />
                 <Text className="text-xs font-bold text-slate-800">
                   {parseFloat(item.rating).toFixed(1)}
                 </Text>
@@ -198,7 +199,7 @@ export const ComboScreen = () => {
                 </Text>
                 {comboItems.slice(0, 3).map((item, index) => (
                   <View key={index} className="flex-row items-center gap-1">
-                    <Tag size={10} color="#16a34a" />
+                    <Tag size={10} color={appColors.primary} />
                     <Text className="text-xs text-slate-600 flex-1" numberOfLines={1}>
                       {item.product_name || item.name || `Item ${index + 1}`}
                       {item.quantity && item.quantity > 1 ? ` × ${item.quantity}` : ''}
@@ -248,7 +249,7 @@ export const ComboScreen = () => {
           {/* Buttons */}
           <View className="mt-4 gap-2">
             <TouchableOpacity className="bg-slate-100 py-2 rounded-xl flex-row items-center justify-center gap-1 border border-slate-200">
-              <Eye size={14} color="#475569" />
+              <Eye size={14} color={appColors.textLight} />
               <Text className="text-slate-700 font-bold text-xs">Quick View</Text>
             </TouchableOpacity>
             <TouchableOpacity className="bg-green-600 py-2 rounded-xl flex-row items-center justify-center gap-1">
@@ -264,7 +265,7 @@ export const ComboScreen = () => {
   if (loading) {
     return (
       <View className="flex-1 bg-slate-50 items-center justify-center">
-        <ActivityIndicator size="large" color="#16a34a" />
+        <ActivityIndicator size="large" color={appColors.primary} />
         <Text className="text-slate-600 mt-3">Loading combos...</Text>
       </View>
     );
@@ -289,7 +290,7 @@ export const ComboScreen = () => {
     return (
       <View className="flex-1 bg-slate-50 items-center justify-center">
         <View className="w-16 h-16 bg-green-100 rounded-full items-center justify-center mb-4">
-          <Tag size={32} color="#16a34a" />
+          <Tag size={32} color={appColors.primary} />
         </View>
         <Text className="text-slate-800 font-bold text-lg">No Combos Found</Text>
         <Text className="text-slate-500 text-sm mt-2">No combo products available yet.</Text>
@@ -308,7 +309,7 @@ export const ComboScreen = () => {
       <ScrollView 
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#16a34a"]} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[appColors.primary]} />
         }
       >
 

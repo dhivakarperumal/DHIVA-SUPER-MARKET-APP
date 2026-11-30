@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useContext, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, StatusBar, Modal, TextInput, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -185,7 +186,7 @@ export const AddressScreen = () => {
 
   return (
     <View className="flex-1 bg-slate-50" style={{ paddingBottom: insets.bottom }}>
-      <StatusBar barStyle="light-content" backgroundColor="#16a34a" />
+      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
 
       {/* Header */}
       <View 
@@ -198,26 +199,26 @@ export const AddressScreen = () => {
               onPress={() => navigation.goBack()}
               className="w-10 h-10 bg-white/20 rounded-full items-center justify-center mr-4"
             >
-              <ArrowLeft size={22} color="#ffffff" />
+              <ArrowLeft size={22} color={appColors.white} />
             </TouchableOpacity>
             <Text className="text-xl font-bold text-white">Delivery Addresses</Text>
           </View>
           <TouchableOpacity onPress={handleAddNew} className="bg-white/20 w-10 h-10 rounded-full items-center justify-center">
-            <Plus size={22} color="#ffffff" />
+            <Plus size={22} color={appColors.white} />
           </TouchableOpacity>
         </View>
       </View>
 
       {loading ? (
         <View className="flex-1 justify-center items-center">
-          <ActivityIndicator size="large" color="#16a34a" />
+          <ActivityIndicator size="large" color={appColors.primary} />
         </View>
       ) : (
         <ScrollView className="flex-1 px-4 pt-6" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
           {addresses.length === 0 ? (
             <View className="items-center justify-center py-20 mt-4">
               <View className="w-24 h-24 bg-green-50 rounded-full items-center justify-center mb-6">
-                <MapPin size={40} color="#16a34a" />
+                <MapPin size={40} color={appColors.primary} />
               </View>
               <Text className="text-xl font-bold text-slate-800 mb-2">No Saved Addresses</Text>
               <Text className="text-slate-500 text-center px-6 mb-8 leading-relaxed">
@@ -227,7 +228,7 @@ export const AddressScreen = () => {
                 onPress={handleAddNew}
                 className="bg-green-600 flex-row items-center py-3.5 px-8 rounded-full shadow-sm shadow-green-200"
               >
-                <Plus size={20} color="#ffffff" />
+                <Plus size={20} color={appColors.white} />
                 <Text className="text-white font-bold text-base ml-2">Add New Address</Text>
               </TouchableOpacity>
             </View>
@@ -239,7 +240,7 @@ export const AddressScreen = () => {
                   <View className="flex-row items-center justify-between mb-3 border-b border-slate-100 pb-3">
                     <View className="flex-row items-center">
                       <View className="w-10 h-10 bg-green-50 rounded-full items-center justify-center mr-3">
-                        <MapPin size={20} color="#16a34a" />
+                        <MapPin size={20} color={appColors.primary} />
                       </View>
                       <Text className="font-bold text-slate-800 text-base">{address.address_type || 'Home'}</Text>
                       {address.is_default ? (
@@ -278,14 +279,14 @@ export const AddressScreen = () => {
                       onPress={() => handleEdit(address)}
                       className="flex-1 flex-row items-center justify-center bg-slate-50 border border-slate-200 py-2.5 rounded-xl"
                     >
-                      <Edit2 size={16} color="#64748b" />
+                      <Edit2 size={16} color={appColors.muted} />
                       <Text className="font-semibold text-slate-600 ml-1.5">Edit</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => handleDelete(address)}
                       className="flex-1 flex-row items-center justify-center bg-red-50 border border-red-100 py-2.5 rounded-xl"
                     >
-                      <Trash2 size={16} color="#ef4444" />
+                      <Trash2 size={16} color={appColors.danger} />
                       <Text className="font-semibold text-red-500 ml-1.5">Delete</Text>
                     </TouchableOpacity>
                   </View>
@@ -296,7 +297,7 @@ export const AddressScreen = () => {
                 onPress={handleAddNew}
                 className="bg-white border-2 border-dashed border-green-400 flex-row items-center justify-center py-4 rounded-2xl mt-2 mb-4"
               >
-                <Plus size={20} color="#16a34a" />
+                <Plus size={20} color={appColors.primary} />
                 <Text className="text-green-700 font-bold text-base ml-2">Add Another Address</Text>
               </TouchableOpacity>
             </>
@@ -312,7 +313,7 @@ export const AddressScreen = () => {
             <View className="flex-row justify-between items-center px-6 py-4 bg-white border-b border-slate-100">
               <Text className="text-xl font-bold text-slate-800">{editingAddress ? 'Edit Address' : 'Add New Address'}</Text>
               <TouchableOpacity onPress={() => setShowAddModal(false)} className="bg-slate-100 p-2 rounded-full">
-                <X size={20} color="#64748b" />
+                <X size={20} color={appColors.muted} />
               </TouchableOpacity>
             </View>
 
@@ -324,21 +325,21 @@ export const AddressScreen = () => {
                   onPress={() => setFormData({ ...formData, address_type: 'Home' })}
                   className={`flex-1 flex-row items-center justify-center py-3 rounded-xl border ${formData.address_type === 'Home' ? 'bg-green-50 border-green-500' : 'bg-white border-slate-200'}`}
                 >
-                  <Home size={18} color={formData.address_type === 'Home' ? '#16a34a' : '#94a3b8'} />
+                  <Home size={18} color={formData.address_type === 'Home' ? appColors.primary : appColors.mutedLight} />
                   <Text className={`font-semibold ml-2 ${formData.address_type === 'Home' ? 'text-green-700' : 'text-slate-500'}`}>Home</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => setFormData({ ...formData, address_type: 'Work' })}
                   className={`flex-1 flex-row items-center justify-center py-3 rounded-xl border ${formData.address_type === 'Work' ? 'bg-green-50 border-green-500' : 'bg-white border-slate-200'}`}
                 >
-                  <Building2 size={18} color={formData.address_type === 'Work' ? '#16a34a' : '#94a3b8'} />
+                  <Building2 size={18} color={formData.address_type === 'Work' ? appColors.primary : appColors.mutedLight} />
                   <Text className={`font-semibold ml-2 ${formData.address_type === 'Work' ? 'text-green-700' : 'text-slate-500'}`}>Work</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => setFormData({ ...formData, address_type: 'Other' })}
                   className={`flex-1 flex-row items-center justify-center py-3 rounded-xl border ${formData.address_type === 'Other' ? 'bg-green-50 border-green-500' : 'bg-white border-slate-200'}`}
                 >
-                  <MapPin size={18} color={formData.address_type === 'Other' ? '#16a34a' : '#94a3b8'} />
+                  <MapPin size={18} color={formData.address_type === 'Other' ? appColors.primary : appColors.mutedLight} />
                   <Text className={`font-semibold ml-2 ${formData.address_type === 'Other' ? 'text-green-700' : 'text-slate-500'}`}>Other</Text>
                 </TouchableOpacity>
               </View>
@@ -346,25 +347,25 @@ export const AddressScreen = () => {
               {/* Contact Details */}
               <Text className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Contact Details</Text>
               <View className="flex-row items-center bg-white border border-slate-200 rounded-xl px-4 mb-3">
-                <User color="#94a3b8" size={18} />
+                <User color={appColors.mutedLight} size={18} />
                 <TextInput
-                  placeholder="Full Name *" placeholderTextColor="#94a3b8"
+                  placeholder="Full Name *" placeholderTextColor={appColors.mutedLight}
                   value={formData.customer_name} onChangeText={(t) => setFormData({ ...formData, customer_name: t })}
                   className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium"
                 />
               </View>
               <View className="flex-row items-center bg-white border border-slate-200 rounded-xl px-4 mb-3">
-                <Phone color="#94a3b8" size={18} />
+                <Phone color={appColors.mutedLight} size={18} />
                 <TextInput
-                  placeholder="Phone Number" placeholderTextColor="#94a3b8"
+                  placeholder="Phone Number" placeholderTextColor={appColors.mutedLight}
                   value={formData.customer_phone} onChangeText={(t) => setFormData({ ...formData, customer_phone: t })}
                   className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="phone-pad"
                 />
               </View>
               <View className="flex-row items-center bg-white border border-slate-200 rounded-xl px-4 mb-5">
-                <Mail color="#94a3b8" size={18} />
+                <Mail color={appColors.mutedLight} size={18} />
                 <TextInput
-                  placeholder="Email Address" placeholderTextColor="#94a3b8"
+                  placeholder="Email Address" placeholderTextColor={appColors.mutedLight}
                   value={formData.customer_email} onChangeText={(t) => setFormData({ ...formData, customer_email: t })}
                   className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" keyboardType="email-address" autoCapitalize="none"
                 />
@@ -373,9 +374,9 @@ export const AddressScreen = () => {
               {/* Address Details */}
               <Text className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Address Details</Text>
               <View className="flex-row items-start bg-white border border-slate-200 rounded-xl px-4 mb-3">
-                <MapPin color="#94a3b8" size={18} style={{ marginTop: 14 }} />
+                <MapPin color={appColors.mutedLight} size={18} style={{ marginTop: 14 }} />
                 <TextInput
-                  placeholder="Street Address (House No, Building, Street) *" placeholderTextColor="#94a3b8"
+                  placeholder="Street Address (House No, Building, Street) *" placeholderTextColor={appColors.mutedLight}
                   value={formData.street_address} onChangeText={(t) => setFormData({ ...formData, street_address: t })}
                   className="flex-1 py-3.5 px-3 text-sm text-slate-800 font-medium" multiline
                 />
@@ -383,17 +384,17 @@ export const AddressScreen = () => {
 
               <View className="flex-row gap-3 mb-3">
                 <View className="flex-1 flex-row items-center bg-white border border-slate-200 rounded-xl px-3">
-                  <Building2 color="#94a3b8" size={18} />
+                  <Building2 color={appColors.mutedLight} size={18} />
                   <TextInput
-                    placeholder="City *" placeholderTextColor="#94a3b8"
+                    placeholder="City *" placeholderTextColor={appColors.mutedLight}
                     value={formData.city} onChangeText={(t) => setFormData({ ...formData, city: t })}
                     className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium"
                   />
                 </View>
                 <View className="flex-1 flex-row items-center bg-white border border-slate-200 rounded-xl px-3">
-                  <Navigation color="#94a3b8" size={18} />
+                  <Navigation color={appColors.mutedLight} size={18} />
                   <TextInput
-                    placeholder="Zip Code *" placeholderTextColor="#94a3b8"
+                    placeholder="Zip Code *" placeholderTextColor={appColors.mutedLight}
                     value={formData.zip_code} onChangeText={(t) => setFormData({ ...formData, zip_code: t })}
                     className="flex-1 py-3.5 px-2 text-sm text-slate-800 font-medium" keyboardType="number-pad"
                   />
@@ -404,8 +405,8 @@ export const AddressScreen = () => {
                 onPress={() => setStateModalVisible(true)}
                 className="flex-row items-center bg-white border border-slate-200 rounded-xl px-4 py-3.5 mb-6"
               >
-                <Map color="#94a3b8" size={18} />
-                <Text className={`flex-1 px-3 text-sm font-medium ${formData.state ? 'text-slate-800' : 'text-[#94a3b8]'}`}>
+                <Map color={appColors.mutedLight} size={18} />
+                <Text className={`flex-1 px-3 text-sm font-medium ${formData.state ? 'text-slate-800' : 'text-muted-light'}`}>
                   {formData.state || "Select State *"}
                 </Text>
               </TouchableOpacity>
@@ -413,10 +414,10 @@ export const AddressScreen = () => {
               <TouchableOpacity
                 onPress={saveAddress}
                 disabled={saving}
-                className={`bg-[#0e6827] py-4 rounded-2xl items-center shadow-sm ${saving ? 'opacity-70' : ''}`}
+                className={`bg-primary-dark py-4 rounded-2xl items-center shadow-sm ${saving ? 'opacity-70' : ''}`}
               >
                 {saving ? (
-                  <ActivityIndicator color="#ffffff" size="small" />
+                  <ActivityIndicator color={appColors.white} size="small" />
                 ) : (
                   <Text className="text-white font-bold text-lg">{editingAddress ? 'Update Address' : 'Save Address'}</Text>
                 )}

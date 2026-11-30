@@ -1,3 +1,4 @@
+import appColors from '../../theme/colors.json';
 import React, { useMemo, useState } from 'react';
 import { Modal, View, Text, TouchableOpacity, Image, ScrollView, Dimensions } from 'react-native';
 import Swiper from 'react-native-swiper';
@@ -92,15 +93,15 @@ const QuickView: React.FC<Props> = ({ visible, product, onClose, onAdd }) => {
     <Modal visible={visible} transparent animationType="slide">
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' }}>
         <View style={{ backgroundColor: 'white', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden', maxHeight: '90%' }}>
-          <View style={{ padding: 16, borderBottomWidth: 1, borderColor: '#eee', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <View style={{ padding: 16, borderBottomWidth: 1, borderColor: appColors.grayLine, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text style={{ fontSize: 18, fontWeight: '700', flex: 1 }} numberOfLines={1}>{product.name}</Text>
-            <TouchableOpacity onPress={onClose} style={{ padding: 8, backgroundColor: '#f3f4f6', borderRadius: 20 }}>
-              <Text style={{ color: '#444', fontWeight: 'bold' }}>X</Text>
+            <TouchableOpacity onPress={onClose} style={{ padding: 8, backgroundColor: appColors.graySurface, borderRadius: 20 }}>
+              <Text style={{ color: appColors.textGrayDark, fontWeight: 'bold' }}>X</Text>
             </TouchableOpacity>
           </View>
 
           <View style={{ height: 260 }}>
-            <Swiper autoplay loop showsPagination dotColor="#e5e7eb" activeDotColor="#16a34a">
+            <Swiper autoplay loop showsPagination dotColor={appColors.grayLine} activeDotColor={appColors.primary}>
               {images.map((img: string, idx: number) => (
                 <Image key={idx} source={{ uri: img }} style={{ width: width, height: 260, resizeMode: 'cover' }} />
               ))}
@@ -112,47 +113,47 @@ const QuickView: React.FC<Props> = ({ visible, product, onClose, onAdd }) => {
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 16, fontWeight: '700', marginBottom: 6 }}>{product.name}</Text>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Star size={14} color="#fbbf24" fill="#fbbf24" />
-                  <Text style={{ color: '#666' }}>{parseFloat(String(product.rating || '0.0')).toFixed(1)}</Text>
-                  <Text style={{ color: '#999' }}>({product.review_count || 0})</Text>
+                  <Star size={14} color={appColors.warningLight} fill={appColors.warningLight} />
+                  <Text style={{ color: appColors.textGray }}>{parseFloat(String(product.rating || '0.0')).toFixed(1)}</Text>
+                  <Text style={{ color: appColors.textGrayLight }}>({product.review_count || 0})</Text>
                 </View>
               </View>
               <View style={{ alignItems: 'flex-end' }}>
-                <Text style={{ fontSize: 20, fontWeight: '800', color: '#16a34a' }}>₹{product.offer_price || product.selling_price || product.price}</Text>
-                {product.mrp ? <Text style={{ textDecorationLine: 'line-through', color: '#9ca3af' }}>₹{product.mrp}</Text> : null}
+                <Text style={{ fontSize: 20, fontWeight: '800', color: appColors.primary }}>₹{product.offer_price || product.selling_price || product.price}</Text>
+                {product.mrp ? <Text style={{ textDecorationLine: 'line-through', color: appColors.disabled }}>₹{product.mrp}</Text> : null}
               </View>
             </View>
 
-            <Text style={{ marginTop: 12, color: '#444', lineHeight: 20 }}>{product.description || 'No description available.'}</Text>
+            <Text style={{ marginTop: 12, color: appColors.textGrayDark, lineHeight: 20 }}>{product.description || 'No description available.'}</Text>
             
             <View style={{ marginTop: 8 }}>
               {!isOutOfStock ? (
-                <Text style={{ color: '#16a34a', fontWeight: 'bold' }}>Available: {displayStock} {stockUnit}</Text>
+                <Text style={{ color: appColors.primary, fontWeight: 'bold' }}>Available: {displayStock} {stockUnit}</Text>
               ) : (
-                <Text style={{ color: '#ef4444', fontWeight: 'bold' }}>Out of Stock</Text>
+                <Text style={{ color: appColors.danger, fontWeight: 'bold' }}>Out of Stock</Text>
               )}
             </View>
 
             <View style={{ flexDirection: 'row', marginTop: 16, alignItems: 'center', justifyContent: 'space-between' }}>
                <Text style={{ fontWeight: '600' }}>Quantity</Text>
-               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#f3f4f6', borderRadius: 12, paddingHorizontal: 4 }}>
+               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: appColors.graySurface, borderRadius: 12, paddingHorizontal: 4 }}>
                 <TouchableOpacity onPress={() => setQty((q) => Math.max(1, q - 1))} style={{ padding: 12 }}>
                   <Text style={{ fontSize: 18, fontWeight: 'bold' }}>-</Text>
                 </TouchableOpacity>
                 <Text style={{ fontWeight: '700', fontSize: 16 }}>{qty}</Text>
                 <TouchableOpacity onPress={() => setQty((q) => Math.min(stock, q + 1))} style={{ padding: 12 }} disabled={stock === 0 || qty >= stock}>
-                  <Text style={{ fontSize: 18, fontWeight: 'bold', color: (stock === 0 || qty >= stock) ? '#9ca3af' : '#000' }}>+</Text>
+                  <Text style={{ fontSize: 18, fontWeight: 'bold', color: (stock === 0 || qty >= stock) ? appColors.disabled : appColors.black }}>+</Text>
                 </TouchableOpacity>
                </View>
             </View>
 
             <View style={{ flexDirection: 'row', marginTop: 24, gap: 12, paddingBottom: 24 }}>
-              <TouchableOpacity disabled={stock === 0} onPress={async () => { await addToCart(product, null, null, qty); onClose(); }} style={{ flex: 1, backgroundColor: stock === 0 ? '#9ca3af' : '#16a34a', padding: 14, borderRadius: 12, alignItems: 'center', shadowColor: stock === 0 ? 'transparent' : '#16a34a', shadowOpacity: 0.3, shadowRadius: 8, elevation: stock === 0 ? 0 : 4 }}>
+              <TouchableOpacity disabled={stock === 0} onPress={async () => { await addToCart(product, null, null, qty); onClose(); }} style={{ flex: 1, backgroundColor: stock === 0 ? appColors.disabled : appColors.primary, padding: 14, borderRadius: 12, alignItems: 'center', shadowColor: stock === 0 ? 'transparent' : appColors.primary, shadowOpacity: 0.3, shadowRadius: 8, elevation: stock === 0 ? 0 : 4 }}>
                 <Text style={{ color: 'white', fontWeight: '800', fontSize: 16 }}>Add to Cart</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity disabled={stock === 0} onPress={() => { onClose(); navigation.navigate('ProductDetails', { id: product.id, product }); }} style={{ flex: 1, backgroundColor: stock === 0 ? '#d1d5db' : '#fbbf24', padding: 14, borderRadius: 12, alignItems: 'center', shadowColor: stock === 0 ? 'transparent' : '#fbbf24', shadowOpacity: 0.3, shadowRadius: 8, elevation: stock === 0 ? 0 : 4 }}>
-                <Text style={{ color: '#000', fontWeight: '800', fontSize: 16 }}>Buy Now</Text>
+              <TouchableOpacity disabled={stock === 0} onPress={() => { onClose(); navigation.navigate('ProductDetails', { id: product.id, product }); }} style={{ flex: 1, backgroundColor: stock === 0 ? appColors.grayBorder : appColors.warningLight, padding: 14, borderRadius: 12, alignItems: 'center', shadowColor: stock === 0 ? 'transparent' : appColors.warningLight, shadowOpacity: 0.3, shadowRadius: 8, elevation: stock === 0 ? 0 : 4 }}>
+                <Text style={{ color: appColors.black, fontWeight: '800', fontSize: 16 }}>Buy Now</Text>
               </TouchableOpacity>
             </View>
 
